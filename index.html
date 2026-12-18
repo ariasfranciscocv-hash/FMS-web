@@ -1,496 +1,1157 @@
-const VEHICLE_DB = {
-  "Auto / Sedán / Hatchback": {
-    "Nissan": [
-      "Versa Sense 1.6L (Gasolina • Man)",
-      "Versa Advance / Exclusive 1.6L (Gasolina • CVT)",
-      "Sentra Sense 2.0L (Gasolina • Man)",
-      "Sentra Advance / SR 2.0L (Gasolina • CVT)",
-      "March Sense / Advance 1.6L (Gasolina • Man/Aut)",
-      "Altima Advance / SR 2.0T (Gasolina • CVT)",
-      "Leaf (Eléctrico • Aut)",
-      "Otro"
-    ],
-    "Chevrolet": [
-      "Aveo LS / LT 1.5L (Gasolina • Man/Aut)",
-      "Onix LS / LT / Premier 1.0T (Gasolina • Man/Aut)",
-      "Cavalier Turbo 1.3L (Gasolina • Aut)",
-      "Spark 1.4L (Gasolina • Man/CVT)",
-      "Bolt EUV (Eléctrico • Aut)",
-      "Otro"
-    ],
-    "Volkswagen": [
-      "Jetta Trendline / Comfortline 1.4T (Gasolina • Man/Aut)",
-      "Jetta GLI 2.0T (Gasolina • DSG)",
-      "Virtus Trendline / Highline 1.6L / 1.0T (Gasolina • Man/Aut)",
-      "Vento Startline / Highline 1.6L (Gasolina • Man/Aut)",
-      "Polo Track / Highline 1.6L / 1.0T (Gasolina • Man/Aut)",
-      "Golf GTI 2.0T (Gasolina • DSG)",
-      "ID.4 (Eléctrico • Aut)",
-      "Otro"
-    ],
-    "Toyota": [
-      "Corolla Base / LE 2.0L (Gasolina • CVT)",
-      "Corolla LE / XLE 1.8L HEV (Híbrido • CVT)",
-      "Yaris Base / S 1.5L (Gasolina • Man/CVT)",
-      "Prius Base / Premium 1.8L HEV (Híbrido • CVT)",
-      "Camry XLE 2.5L (Gasolina • Aut)",
-      "Camry XLE / XSE 2.5L HEV (Híbrido • CVT)",
-      "Otro"
-    ],
-    "Honda": [
-      "Civic i-Style / Touring 1.5T (Gasolina • CVT)",
-      "Civic Touring HEV 2.0L (Híbrido • CVT)",
-      "City Sport / Prime 1.5L (Gasolina • CVT)",
-      "Accord Prime 1.5T (Gasolina • CVT)",
-      "Accord Touring HEV 2.0L (Híbrido • CVT)",
-      "Otro"
-    ],
-    "Mazda": [
-      "Mazda 2 i Sport / Signature 1.5L (Gasolina • Man/Aut)",
-      "Mazda 2 i Grand Touring MHEV (Híbrido • Aut)",
-      "Mazda 3 Sedán / Hatchback 2.5L (Gasolina • Man/Aut)",
-      "Mazda 3 Turbo 2.5T (Gasolina • Aut AWD)",
-      "Otro"
-    ],
-    "Kia": [
-      "K3 L / LX / EX 1.6L (Gasolina • Man/Aut)",
-      "K3 GT-Line 2.0L (Gasolina • Aut)",
-      "Rio LX / EX 1.6L (Gasolina • Man/Aut)",
-      "Forte / K4 GT-Line 2.0L / 1.6T (Gasolina • Aut)",
-      "EV6 (Eléctrico • Aut)",
-      "Otro"
-    ],
-    "Hyundai": [
-      "Grand i10 GL / GLS 1.2L (Gasolina • Man/Aut)",
-      "Elantra GLS / Limited 2.0L (Gasolina • CVT)",
-      "Ioniq 5 (Eléctrico • Aut)",
-      "Otro"
-    ],
-    "MG": [
-      "MG5 Style / Excite / Elegance 1.5L (Gasolina • Man/CVT)",
-      "MG GT Style / Alpha 1.5T (Gasolina • DCT)",
-      "MG3 Excite / Elegance 1.5L (Gasolina • Man/CVT)",
-      "MG3 Hybrid+ 1.5L (Híbrido • Aut)",
-      "MG4 (Eléctrico • Aut)",
-      "Otro"
-    ],
-    "BYD": [
-      "Dolphin / Dolphin Mini (Eléctrico • Aut)",
-      "Seal (Eléctrico • Aut)",
-      "King DM-i 1.5L (Híbrido Enchufable • Aut)",
-      "Otro"
-    ],
-    "Mercedes-Benz": [
-      "Clase A A200 / A250 1.3T / 2.0T (Gasolina • DCT)",
-      "Clase C C200 / C300 1.5T / 2.0T MHEV (Híbrido • Aut)",
-      "CLA CLA200 / CLA250 1.3T / 2.0T (Gasolina • DCT)",
-      "Clase E E200 / E300 2.0T MHEV (Híbrido • Aut)",
-      "EQE / EQS 350+ / 450+ / 580 (Eléctrico • Aut AWD)",
-      "Otro"
-    ],
-    "Volvo": [
-      "S60 B5 2.0T MHEV (Híbrido • Aut)",
-      "S60 T8 Recharge 2.0T PHEV (Híbrido Enchufable • Aut AWD)",
-      "S90 B6 / T8 Recharge 2.0T (Híbrido Enchufable • Aut AWD)",
-      "Otro"
-    ],
-    "BMW": [
-      "Serie 1 118i / 128ti / M135i 1.5T / 2.0T (Gasolina • DCT/Aut)",
-      "Serie 2 218i / 220i / M240i 1.5T / 3.0T (Gasolina • DCT/Aut)",
-      "Serie 3 320i / 330i 2.0T (Gasolina • Aut)",
-      "Serie 3 330e 2.0T PHEV (Híbrido Enchufable • Aut)",
-      "i4 / i5 eDrive35 / eDrive40 / M50 (Eléctrico • Aut)",
-      "Otro"
-    ],
-    "Audi": [
-      "A1 Sportback 30 / 40 TFSI 1.0T / 2.0T (Gasolina • DSG)",
-      "A3 Sedán / Sportback 35 / 40 TFSI 1.4T / 2.0T (Gasolina • Aut/DSG)",
-      "A4 / A5 35 / 40 / 45 TFSI 2.0T MHEV (Híbrido • DSG)",
-      "Otro"
-    ],
-    "SEAT / Cupra": [
-      "Ibiza Reference / Style / Excellence 1.6L (Gasolina • Man/Aut)",
-      "Ibiza FR 1.0T / 1.6L (Gasolina • Man/DSG)",
-      "León Style / FR 1.4T (Gasolina • Aut/DSG)",
-      "Cupra León 2.0T 245 / 300 HP (Gasolina • DSG)",
-      "Otro"
-    ],
-    "Renault": [
-      "Kwid Intens / Iconic / Outsider 1.0L (Gasolina • Man)",
-      "Kwid E-Tech (Eléctrico • Aut)",
-      "Stepway / Logan Intens 1.6L (Gasolina • Man/CVT)",
-      "Otro"
-    ],
-    "Otro": [
-      "Especificar en notas (Gasolina • Man/Aut)",
-      "Especificar en notas (Diésel • Man/Aut)",
-      "Especificar en notas (Híbrido • Aut/CVT)",
-      "Especificar en notas (Híbrido Enchufable • Aut)",
-      "Especificar en notas (Eléctrico • Aut)",
-      "Otro"
-    ]
-  },
-  "SUV / Camioneta": {
-    "Nissan": [
-      "Kicks Sense / Advance / Platinum 1.6L (Gasolina • Man/CVT)",
-      "Kicks e-Power Advance / Platinum (Híbrido • Aut)",
-      "X-Trail Sense / Advance / Platinum 2.5L (Gasolina • CVT)",
-      "X-Trail e-Power Platinum (Híbrido • Aut AWD)",
-      "Pathfinder Advance / Platinum 3.5L (Gasolina • Aut)",
-      "Otro"
-    ],
-    "Toyota": [
-      "RAV4 LE / XLE / Adventure 2.5L (Gasolina • Aut)",
-      "RAV4 Limited HEV 2.5L (Híbrido • CVT AWD)",
-      "Highlander Limited HEV 2.5L (Híbrido • CVT)",
-      "Corolla Cross LE 2.0L (Gasolina • CVT)",
-      "Corolla Cross XLE HEV 1.8L (Híbrido • CVT)",
-      "4Runner SR5 / Limited 4.0L (Gasolina • Aut 4x4)",
-      "Otro"
-    ],
-    "Honda": [
-      "CR-V Turbo / Turbo Plus 1.5T (Gasolina • CVT)",
-      "CR-V Touring HEV 2.0L (Híbrido • CVT)",
-      "HR-V Uniq / Sport / Touring 2.0L (Gasolina • CVT)",
-      "Pilot Touring / Black Edition 3.5L (Gasolina • Aut)",
-      "Otro"
-    ],
-    "Mazda": [
-      "CX-3 i / i Sport 2.0L (Gasolina • Aut)",
-      "CX-30 i / i Sport / Signature 2.5L / 2.5T (Gasolina • Aut)",
-      "CX-5 i Sport / Signature 2.5L / 2.5T (Gasolina • Aut AWD)",
-      "CX-50 Signature 2.5T (Gasolina • Aut AWD)",
-      "CX-90 Signature 3.3T MHEV (Híbrido • Aut AWD)",
-      "Otro"
-    ],
-    "Chevrolet": [
-      "Tracker LS / LT / Premier 1.2T (Gasolina • Man/Aut)",
-      "Captiva LT / Premier 1.5T (Gasolina • CVT)",
-      "Equinox RS / Premier 1.5T (Gasolina • Aut)",
-      "Equinox EV (Eléctrico • Aut)",
-      "Suburban / Tahoe LT / High Country 5.3L / 6.2L (Gasolina • Aut)",
-      "Otro"
-    ],
-    "Volkswagen": [
-      "Taos Trendline / Highline 1.4T (Gasolina • Aut)",
-      "Tiguan Trendline / R-Line 1.4T / 2.0T (Gasolina • DSG)",
-      "T-Cross Trendline / Highline 1.0T (Gasolina • Aut)",
-      "Teramont Highline 2.0T / 3.6L (Gasolina • Aut AWD)",
-      "Otro"
-    ],
-    "Kia": [
-      "Seltos EX / SX / SXL 1.5L / 1.4T (Gasolina • CVT/DCT)",
-      "Sportage EX / SXL 2.0L / 2.5L (Gasolina • Aut)",
-      "Sportage Hybrid 1.6T (Híbrido • Aut)",
-      "Sorento EX / SXL 2.5L / 2.5T (Gasolina • Aut)",
-      "Niro EX 1.6L HEV (Híbrido • DCT)",
-      "Otro"
-    ],
-    "Jeep": [
-      "Wrangler Sport / Rubicon 3.6L / 2.0T (Gasolina • Aut 4x4)",
-      "Wrangler 4xe 2.0T (Híbrido Enchufable • Aut 4x4)",
-      "Grand Cherokee Limited / Overland 3.6L (Gasolina • Aut 4x4)",
-      "Grand Cherokee 4xe 2.0T (Híbrido Enchufable • Aut 4x4)",
-      "Otro"
-    ],
-    "BYD": [
-      "Song Plus DM-i 1.5L (Híbrido Enchufable • Aut)",
-      "Yuan Plus EV (Eléctrico • Aut)",
-      "Tang EV (Eléctrico • Aut AWD)",
-      "Otro"
-    ],
-    "Mercedes-Benz": [
-      "GLA GLA200 / GLA250 1.3T / 2.0T (Gasolina • DCT)",
-      "GLB GLB200 / GLB250 1.3T / 2.0T (Gasolina • DCT)",
-      "GLC GLC300 / GLC300 Coupé 2.0T MHEV (Híbrido • Aut AWD)",
-      "GLE GLE450 / GLE53 3.0T MHEV (Híbrido • Aut AWD)",
-      "EQA / EQB / EQE SUV 300 / 350 / 500 (Eléctrico • Aut AWD)",
-      "Otro"
-    ],
-    "Volvo": [
-      "EX30 / EX40 Single / Twin Motor (Eléctrico • Aut AWD)",
-      "XC40 B4 2.0T MHEV (Híbrido • Aut)",
-      "XC60 B5 / T8 Recharge 2.0T (Híbrido Enchufable • Aut AWD)",
-      "XC90 B6 / T8 Recharge 2.0T (Híbrido Enchufable • Aut AWD)",
-      "Otro"
-    ],
-    "BMW": [
-      "X1 / X2 sDrive18i / xDrive20i / M35i (Gasolina • DCT/Aut)",
-      "X3 / X4 / X5 sDrive20i / xDrive30i / xDrive40i (Gasolina • Aut AWD)",
-      "X3 / X5 xDrive30e / xDrive50e (Híbrido Enchufable • Aut AWD)",
-      "iX1 / iX xDrive30 / xDrive40 / xDrive50 (Eléctrico • Aut AWD)",
-      "Otro"
-    ],
-    "Audi": [
-      "Q2 / Q3 35 / 40 TFSI 1.4T / 2.0T (Gasolina • Aut/DSG)",
-      "Q5 / Q7 / Q8 45 / 55 TFSI 2.0T / 3.0T MHEV (Híbrido • Aut AWD)",
-      "Q8 e-tron / Sportback 55 (Eléctrico • Aut AWD)",
-      "Otro"
-    ],
-    "Renault": [
-      "Kardian Evolution / Techno / Premiere 1.0T (Gasolina • DCT)",
-      "Duster Intens / Iconic 1.6L / 1.3T (Gasolina • Man/CVT)",
-      "Koleos Intens / Iconic 2.5L (Gasolina • CVT)",
-      "Otro"
-    ],
-    "Peugeot": [
-      "2008 Active / Allure / GT 1.2T (Gasolina • Aut)",
-      "3008 Allure / GT 1.6T (Gasolina • Aut)",
-      "5008 Allure / GT 1.6T (Gasolina • Aut)",
-      "Otro"
-    ],
-    "Otro": [
-      "Especificar en notas (Gasolina • Man/Aut)",
-      "Especificar en notas (Diésel • Man/Aut)",
-      "Especificar en notas (Híbrido • Aut/CVT)",
-      "Especificar en notas (Híbrido Enchufable • Aut)",
-      "Especificar en notas (Eléctrico • Aut)",
-      "Otro"
-    ]
-  },
-  "Pickup / Comercial": {
-    "Nissan": [
-      "NP300 Chasis Cabina 2.5L (Gasolina • Man)",
-      "NP300 Estacas / Pick Up 2.5L (Gasolina • Man)",
-      "Frontier SE / XE / LE Doble Cabina 2.5L (Gasolina • Man/Aut)",
-      "Frontier PRO-4X / Platinum 2.5L TD (Diésel • Aut 4x4)",
-      "Urvan Panel / Pasajeros 2.5L (Gasolina • Man)",
-      "Urvan Panel / Pasajeros 2.5L TD (Diésel • Man)",
-      "Otro"
-    ],
-    "Toyota": [
-      "Hilux Chasis / Doble Cabina Base 2.7L (Gasolina • Man)",
-      "Hilux SR / SRV / DSL 2.8L TD (Diésel • Man/Aut 4x4)",
-      "Tacoma SR / Sport / TRD 2.4T (Gasolina • Aut 4x4)",
-      "Tacoma i-FORCE MAX 2.4T (Híbrido • Aut 4x4)",
-      "Hiace Carga / Pasajeros 3.5L (Gasolina • Man/Aut)",
-      "Hiace Carga / Pasajeros 2.8L TD (Diésel • Man)",
-      "Otro"
-    ],
-    "Ford": [
-      "Ranger XL / XLT 2.3T / 2.5L (Gasolina • Man/Aut)",
-      "Ranger XLT / Wildtrak 2.0L / 3.0L V6 TD (Diésel • Aut 4x4)",
-      "F-150 / Lobo XLT / Lariat / Raptor 3.5T / 5.0L (Gasolina • Aut 4x4)",
-      "F-150 PowerBoost 3.5T (Híbrido • Aut 4x4)",
-      "Transit Van Carga / Pasajeros 3.5L (Gasolina • Aut)",
-      "Transit Van Carga 2.0L TD (Diésel • Man)",
-      "Otro"
-    ],
-    "Chevrolet": [
-      "S10 Max Chasis / Doble Cabina 2.4L (Gasolina • Man)",
-      "S10 Max Turbo 2.0T (Gasolina • Aut 4x4)",
-      "S10 Max Doble Cabina 2.0L TD (Diésel • Man 4x4)",
-      "Silverado / Cheyenne 2.7T / 5.3L / 6.2L (Gasolina • Aut 4x4)",
-      "Silverado Duramax 3.0L TD (Diésel • Aut 4x4)",
-      "Otro"
-    ],
-    "RAM": [
-      "RAM 700 SLT / Bighorn / Laramie 1.3L (Gasolina • Man/CVT)",
-      "RAM 1200 Tradesman / Laramie 2.4T (Gasolina • Man/Aut)",
-      "RAM 1500 Bighorn / Laramie / Rebel 3.6L / 5.7L (Gasolina • Aut 4x4)",
-      "RAM 2500 / 4000 Chasis 6.4L HEMI (Gasolina • Aut)",
-      "RAM 2500 / 4000 Cummins 6.7L TD (Diésel • Aut 4x4)",
-      "Otro"
-    ],
-    "Volkswagen": [
-      "Saveiro Robust / Extreme 1.6L (Gasolina • Man)",
-      "Amarok Highline / Extreme 3.0L V6 TD (Diésel • Aut 4x4)",
-      "Crafter Cargo / Pasajeros 2.0L TD (Diésel • Man)",
-      "Otro"
-    ],
-    "Mitsubishi": [
-      "L200 GLX 2.4L (Gasolina • Man)",
-      "L200 GLS / GSR 2.4L TD (Diésel • Man/Aut 4x4)",
-      "Otro"
-    ],
-    "Isuzu": [
-      "ELF 100 / 200 / 300 Chasis 3.0L TD (Diésel • Man)",
-      "ELF 400 / 500 / 600 Chasis 5.2L TD (Diésel • Man/Aut)",
-      "Otro"
-    ],
-    "Mercedes-Benz": [
-      "Sprinter Carga / Pasajeros 2.0L TD (Diésel • Man/Aut)",
-      "eSprinter (Eléctrico • Aut)",
-      "Otro"
-    ],
-    "Otro": [
-      "Especificar en notas (Gasolina • Man/Aut)",
-      "Especificar en notas (Diésel • Man/Aut)",
-      "Especificar en notas (Gas LP • Man/Aut)",
-      "Especificar en notas (Eléctrico • Aut)",
-      "Otro"
-    ]
-  },
-  "Motocicleta / Cuatrimoto": {
-    "Italika": [
-      "FT125 / FT150 / FT180 / FT250 (Gasolina • Man)",
-      "DM150 / DM200 / DM250 (Gasolina • Man)",
-      "WS150 / WS175 / Vitalia (Gasolina • Aut)",
-      "Vort-X 200 / 250 / 300 (Gasolina • Man)",
-      "ATV150 / ATV180 / ATV250 (Gasolina • Aut)",
-      "Voltium (Eléctrico • Aut)",
-      "Otro"
-    ],
-    "Honda": [
-      "Cargo 150 / Tool 125 / GL150 (Gasolina • Man)",
-      "CB125F / CB190R / CBR500R (Gasolina • Man)",
-      "XR150L / XR190L / CRF250 (Gasolina • Man)",
-      "TRX250 / TRX420 / Rancher (Gasolina • Man/Aut 4x4)",
-      "Otro"
-    ],
-    "Yamaha": [
-      "FZ-S / FZ25 / MT-03 / MT-07 (Gasolina • Man)",
-      "R15 / R3 / R6 / R7 (Gasolina • Man)",
-      "XTZ125 / XTZ150 / XTZ250 (Gasolina • Man)",
-      "NMAX / XMAX / Ray ZR (Gasolina • Aut)",
-      "Otro"
-    ],
-    "Bajaj": [
-      "Pulsar NS125 / NS160 / NS200 / N250 (Gasolina • Man)",
-      "Dominar 250 / 400 (Gasolina • Man)",
-      "Boxer 150 / Platina 100 / 125 (Gasolina • Man)",
-      "Otro"
-    ],
-    "Suzuki": [
-      "Gixxer 150 / 250 / SF (Gasolina • Man)",
-      "GN125 / EN125 / Huracán (Gasolina • Man)",
-      "V-Strom 250 / 650 / 1050 (Gasolina • Man)",
-      "Otro"
-    ],
-    "Otro": [
-      "Especificar en notas (Gasolina • Man/Aut)",
-      "Especificar en notas (Eléctrico • Aut)",
-      "Otro"
-    ]
-  },
-  "Camión / Tractocamión / Autobús": {
-    "Kenworth": [
-      "T680 / T680 Next Gen Cummins X15 (Diésel • Man/Aut)",
-      "T880 / T800 Cummins X15 (Diésel • Man/Aut)",
-      "T380 / T480 Paccar PX-7 / PX-9 (Diésel • Man/Aut)",
-      "Otro"
-    ],
-    "Freightliner": [
-      "Cascadia DD13 / DD15 (Diésel • Man/Aut)",
-      "M2 106 Cummins ISB / DD8 (Diésel • Man/Aut)",
-      "FL 360 Cab-Over (Diésel • Man)",
-      "eCascadia (Eléctrico • Aut)",
-      "Otro"
-    ],
-    "International": [
-      "LT / Lonestar Cummins X15 (Diésel • Man/Aut)",
-      "MV / HV Cummins B6.7 / L9 (Diésel • Man/Aut)",
-      "ProStar / 9400i (Diésel • Man)",
-      "Otro"
-    ],
-    "Hino": [
-      "Serie 300 514 / 616 / 816 (Diésel • Man/Aut)",
-      "Serie 300 Hybrid (Híbrido • Aut)",
-      "Serie 500 1018 / 1524 / 1727 (Diésel • Man/Aut)",
-      "Otro"
-    ],
-    "Volvo Trucks / Buses": [
-      "VNL 760 / 860 D13 (Diésel • Aut)",
-      "FH / FM D13 (Diésel • Aut)",
-      "FE / FL D8 (Diésel • Aut)",
-      "9800 / B8R Autobús D11 / D13 (Diésel • Aut)",
-      "Otro"
-    ],
-    "Scania": [
-      "Serie R / S V8 / Super (Diésel • Aut)",
-      "Serie G Gas (Gas Natural • Aut)",
-      "Otro"
-    ],
-    "Mercedes-Benz": [
-      "Sprinter Pasaje 2.0L TD (Diésel • Man/Aut)",
-      "LO 916 / MBO 1018 / 1421 (Diésel • Man/Aut)",
-      "OF 1321 / OH 1624 Urbano (Diésel • Man/Aut)",
-      "O 500 RS / RSD Foráneo (Diésel • Aut)",
-      "Actros / Atego 1726 / 2645 (Diésel • Aut)",
-      "Otro"
-    ],
-    "MAN / Volkswagen Camiones": [
-      "Delivery 9.170 / 11.180 (Diésel • Man/Aut)",
-      "Constellation 17.280 / 24.280 / 31.330 (Diésel • Man/Aut)",
-      "MAN TGX 26.480 / 28.480 (Diésel • Aut)",
-      "Otro"
-    ],
-    "Otro": [
-      "Especificar en notas (Diésel • Man/Aut)",
-      "Especificar en notas (Gas Natural • Aut)",
-      "Especificar en notas (Gas LP • Man/Aut)",
-      "Especificar en notas (Eléctrico • Aut)",
-      "Otro"
-    ]
-  },
-  "Maquinaria Pesada": {
-    "Caterpillar (CAT)": [
-      "Excavadora 320 / 323 / 336 (Diésel • Hidráulica)",
-      "Retroexcavadora 416 / 420 / 430 (Diésel • 4x4)",
-      "Cargador Frontal 950 / 966 / 980 (Diésel • Powershift)",
-      "Motoconformadora 120 / 140 (Diésel • Powershift)",
-      "Bulldozer D6 / D8 (Diésel • Hidrostático)",
-      "Minicargador 226 / 236 / 262 (Diésel • Hidrostático)",
-      "Otro"
-    ],
-    "John Deere": [
-      "Retroexcavadora 310 / 410 (Diésel • 4x4)",
-      "Excavadora 130G / 210G / 350G (Diésel • Hidráulica)",
-      "Cargador Frontal 544 / 644 (Diésel • Powershift)",
-      "Tractor Agrícola 5E / 6M / 6R (Diésel • Man/Aut)",
-      "Otro"
-    ],
-    "Komatsu": [
-      "Excavadora PC200 / PC300 (Diésel • Hidráulica)",
-      "Excavadora HB215 (Híbrido • Hidráulica)",
-      "Cargador Frontal WA380 / WA470 (Diésel • Aut)",
-      "Bulldozer D65 / D85 (Diésel • Powershift)",
-      "Otro"
-    ],
-    "Case": [
-      "Retroexcavadora 580N / 580SN (Diésel • 4x4)",
-      "Minicargador SR175 / SR210 (Diésel • Hidrostático)",
-      "Cargador Frontal 621G / 721G (Diésel • Powershift)",
-      "Otro"
-    ],
-    "JCB": [
-      "Retroexcavadora 3CX / 4CX (Diésel • 4x4)",
-      "Manipulador Telescópico 535 / 540 (Diésel • 4x4)",
-      "Minicargador (Diésel • Hidrostático)",
-      "Otro"
-    ],
-    "Bobcat": [
-      "Minicargador S570 / S650 / S770 (Diésel • Hidrostático)",
-      "Miniexcavadora E35 / E50 (Diésel • Hidráulica)",
-      "Otro"
-    ],
-    "Toyota Montacargas": [
-      "Montacargas Serie 8FGU (Gas LP • Aut)",
-      "Montacargas Serie 8FGU (Gasolina • Aut)",
-      "Montacargas Serie 8FD (Diésel • Aut)",
-      "Montacargas Serie 8FBE (Eléctrico • Aut)",
-      "Otro"
-    ],
-    "Hyster / Yale": [
-      "Montacargas Fortis (Gas LP • Aut)",
-      "Montacargas (Diésel • Aut)",
-      "Montacargas (Eléctrico • Aut)",
-      "Otro"
-    ],
-    "Genie / JLG": [
-      "Plataforma de Tijera (Eléctrico • Hidráulica)",
-      "Brazo Articulado (Diésel • 4x4)",
-      "Brazo Articulado (Híbrido • Aut)",
-      "Brazo Articulado (Eléctrico • Aut)",
-      "Otro"
-    ],
-    "Otro": [
-      "Especificar en notas (Diésel • Hidráulica/Powershift)",
-      "Especificar en notas (Gasolina • Aut)",
-      "Especificar en notas (Gas LP • Aut)",
-      "Especificar en notas (Eléctrico • Aut)",
-      "Especificar en notas (Híbrido • Aut)",
-      "Otro"
-    ]
-  }
-};
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>FMS Automotive Solutions</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            fmsOrange: '#FF6600',
+            fmsBlack: '#111111',
+            fmsBg: '#F5F5F7'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { background-color: #F5F5F7; color: #111111; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    .hidden-view { display: none !important; }
+    @keyframes spin3 {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(1080deg); }
+    }
+    .spinner-3-turns {
+      border: 6px solid #E5E7EB;
+      border-top: 6px solid #FF6600;
+      border-radius: 50%;
+      width: 96px;
+      height: 96px;
+      animation: spin3 2.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .checkmark-circle {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: #16A34A;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: popIn 0.35s ease-out forwards;
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.5); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Encabezado -->
+  <header class="bg-fmsBlack text-white px-4 py-3 shadow-md sticky top-0 z-30 flex items-center justify-between">
+    <div class="flex items-center gap-2">
+      <!-- Si subes logo_fms.png a la misma carpeta, puedes descomentar la siguiente línea: -->
+      <!-- <img src="./logo_fms.png" alt="FMS" class="h-8 w-auto object-contain" /> -->
+      <div class="w-3 h-7 bg-fmsOrange rounded-sm"></div>
+      <div>
+        <h1 class="text-base font-extrabold tracking-wide leading-tight italic">FMS AUTOMOTIVE</h1>
+        <p class="text-[10px] text-fmsOrange font-semibold tracking-widest uppercase">Solutions</p>
+      </div>
+    </div>
+    <span id="headerStepBadge" class="text-[11px] bg-white/10 px-2.5 py-1 rounded-full text-gray-200">Inicio</span>
+  </header>
+
+  <main class="flex-1 max-w-md w-full mx-auto p-4 pb-10">
+
+    <!-- 1. IDENTIFICACIÓN -->
+    <section id="viewIdentificacion" class="bg-white rounded-2xl shadow-sm p-5 space-y-4">
+      <div>
+        <h2 class="text-xl font-bold text-fmsBlack">Bienvenido</h2>
+        <p class="text-sm text-gray-500 mt-1">Confirma tus datos para iniciar tu solicitud.</p>
+      </div>
+
+      <div id="userSavedBanner" class="hidden-view bg-orange-50 border border-orange-200 rounded-xl p-3 flex items-center justify-between">
+        <div class="text-sm">
+          <p class="font-bold text-fmsBlack" id="savedUserNameText"></p>
+          <p class="text-gray-600" id="savedUserPhoneText"></p>
+        </div>
+        <button type="button" onclick="habilitarEdicionUsuario()" class="text-xs font-bold text-fmsOrange underline px-2 py-1">Editar</button>
+      </div>
+
+      <div id="userFormFields" class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-gray-600 uppercase mb-1">Nombre completo</label>
+          <input id="inputNombre" type="text" placeholder="Ej. Juan Pérez" class="w-full border border-gray-300 rounded-xl px-3.5 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-fmsOrange" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-gray-600 uppercase mb-1">Número de WhatsApp (10 dígitos)</label>
+          <input id="inputTelefono" type="tel" maxlength="10" placeholder="Ej. 4421234567" class="w-full border border-gray-300 rounded-xl px-3.5 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-fmsOrange" />
+        </div>
+      </div>
+
+      <button type="button" onclick="continuarDesdeIdentificacion()" class="w-full bg-fmsOrange hover:bg-orange-600 text-white font-bold py-3.5 rounded-xl shadow-sm transition">
+        Continuar
+      </button>
+    </section>
+
+    <!-- 2. GARAJE DE VEHÍCULOS -->
+    <section id="viewGaraje" class="hidden-view space-y-4">
+      <div class="bg-white rounded-2xl shadow-sm p-5">
+        <h2 class="text-xl font-bold text-fmsBlack">Tu Garaje</h2>
+        <p class="text-sm text-gray-500 mt-1">Selecciona un vehículo guardado o agrega uno nuevo (máx. 3).</p>
+        <div id="listaGaraje" class="mt-4 space-y-3"></div>
+        <button id="btnNuevoVehiculo" type="button" onclick="irAFormularioVehiculo()" class="mt-4 w-full bg-fmsBlack text-white font-bold py-3.5 rounded-xl transition">
+          + Cargar nuevo vehículo
+        </button>
+      </div>
+    </section>
+
+    <!-- 3. FORMULARIO JERÁRQUICO DEL VEHÍCULO -->
+    <section id="viewVehiculoForm" class="hidden-view bg-white rounded-2xl shadow-sm p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="text-xl font-bold text-fmsBlack">Datos del Vehículo</h2>
+          <p class="text-xs text-gray-500">Formato estilo Guía EBC (Modelo • Motor • Transmisión)</p>
+        </div>
+        <button type="button" onclick="volverAGarajeOSegunEstado()" class="text-xs font-bold text-gray-500 underline">Volver</button>
+      </div>
+
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-gray-600 uppercase mb-1">Tipo de vehículo</label>
+          <select id="selTipo" onchange="cargarMarcas()" class="w-full border border-gray-300 rounded-xl px-3 py-3 text-sm bg-white focus:ring-2 focus:ring-fmsOrange"></select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-gray-600 uppercase mb-1">Marca</label>
+          <select id="selMarca" onchange="cargarModelos()" class="w-full border border-gray-300 rounded-xl px-3 py-3 text-sm bg-white focus:ring-2 focus:ring-fmsOrange"></select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-gray-600 uppercase mb-1">Modelo / Variante</label>
+          <select id="selModelo" onchange="verificarOtroModelo()" class="w-full border border-gray-300 rounded-xl px-3 py-3 text-sm bg-white focus:ring-2 focus:ring-fmsOrange"></select>
+        </div>
+        <div id="wrapModeloOtro" class="hidden-view">
+          <label class="block text-xs font-bold text-fmsOrange uppercase mb-1">Especifica modelo / versión</label>
+          <input id="inputModeloOtro" type="text" placeholder="Ej. Civic Turbo 2020 Gasolina Aut" class="w-full border border-orange-300 rounded-xl px-3 py-2.5 text-sm focus:ring-2 focus:ring-fmsOrange" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-gray-600 uppercase mb-1">Año</label>
+            <select id="selAnio" class="w-full border border-gray-300 rounded-xl px-3 py-3 text-sm bg-white focus:ring-2 focus:ring-fmsOrange"></select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-gray-600 uppercase mb-1">Color</label>
+            <input id="inputColor" type="text" placeholder="Ej. Blanco, Rojo" class="w-full border border-gray-300 rounded-xl px-3 py-3 text-sm focus:ring-2 focus:ring-fmsOrange" />
+          </div>
+        </div>
+      </div>
+
+      <button type="button" onclick="guardarYUsarVehiculo()" class="w-full bg-fmsOrange text-white font-bold py-3.5 rounded-xl shadow-sm">
+        Guardar y continuar
+      </button>
+    </section>
+
+    <!-- 4. MENÚ PRINCIPAL (HUB) -->
+    <section id="viewHub" class="hidden-view space-y-4">
+      <div class="bg-fmsBlack text-white rounded-2xl p-4 shadow-sm flex items-center justify-between">
+        <div>
+          <p class="text-[11px] uppercase tracking-wider text-fmsOrange font-bold">Vehículo activo</p>
+          <p id="hubVehiculoTexto" class="text-sm font-bold mt-0.5 leading-snug"></p>
+          <p id="hubVehiculoSub" class="text-xs text-gray-300 mt-0.5"></p>
+        </div>
+        <button type="button" onclick="mostrarVista('viewGaraje', 'Garaje')" class="text-xs bg-white/15 px-3 py-1.5 rounded-lg font-semibold">Cambiar</button>
+      </div>
+
+      <button type="button" onclick="abrirCotizacion()" class="w-full bg-white rounded-2xl p-5 shadow-sm border-l-4 border-fmsOrange text-left flex items-center justify-between active:scale-[0.99] transition">
+        <div>
+          <h3 class="text-lg font-bold text-fmsBlack">Cotizar servicio</h3>
+          <p class="text-xs text-gray-500 mt-1">Hojalatería, pintura por pieza, limpieza y detallado.</p>
+        </div>
+        <span class="text-fmsOrange text-2xl font-bold">&rsaquo;</span>
+      </button>
+
+      <button type="button" onclick="abrirDiagnostico()" class="w-full bg-white rounded-2xl p-5 shadow-sm border-l-4 border-fmsBlack text-left flex items-center justify-between active:scale-[0.99] transition">
+        <div>
+          <h3 class="text-lg font-bold text-fmsBlack">Solicitar diagnóstico</h3>
+          <p class="text-xs text-gray-500 mt-1">Fallas mecánicas, eléctricas, ruidos o testigos.</p>
+        </div>
+        <span class="text-fmsBlack text-2xl font-bold">&rsaquo;</span>
+      </button>
+    </section>
+
+    <!-- 5. COTIZAR SERVICIO -->
+    <section id="viewCotizacion" class="hidden-view space-y-4">
+      <div class="bg-white rounded-2xl shadow-sm p-5 space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-lg font-bold">Cotizar servicio</h2>
+          <button type="button" onclick="mostrarVista('viewHub', 'Menú')" class="text-xs font-bold text-gray-500 underline">Volver</button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 bg-gray-100 p-1 rounded-xl">
+          <button id="tabHP" type="button" onclick="cambiarTabCotizacion('hp')" class="py-2 rounded-lg text-xs font-bold bg-fmsOrange text-white">Hojalatería / Pintura</button>
+          <button id="tabDet" type="button" onclick="cambiarTabCotizacion('det')" class="py-2 rounded-lg text-xs font-bold text-gray-600">Limpieza / Detallado</button>
+        </div>
+
+        <!-- Tab Hojalatería y Pintura -->
+        <div id="panelHP" class="space-y-3">
+          <p class="text-xs text-gray-500">Agrega las piezas dañadas y el nivel aproximado (sin costo en pantalla).</p>
+          <div class="grid grid-cols-1 gap-2">
+            <select id="selPieza" class="border border-gray-300 rounded-xl px-3 py-2.5 text-sm bg-white">
+              <option>Defensa delantera</option>
+              <option>Defensa trasera</option>
+              <option>Cofre</option>
+              <option>Toldo</option>
+              <option>Cajuela / Compuerta</option>
+              <option>Salpicadera delantera izquierda</option>
+              <option>Salpicadera delantera derecha</option>
+              <option>Puerta delantera izquierda</option>
+              <option>Puerta delantera derecha</option>
+              <option>Puerta trasera izquierda</option>
+              <option>Puerta trasera derecha</option>
+              <option>Costado / Cuarto trasero izquierdo</option>
+              <option>Costado / Cuarto trasero derecho</option>
+              <option>Espejo lateral</option>
+              <option>Rin / Estribo / Moldura</option>
+              <option>Pintura general / Baño</option>
+            </select>
+            <div class="flex gap-2">
+              <select id="selDanio" class="flex-1 border border-gray-300 rounded-xl px-3 py-2.5 text-sm bg-white">
+                <option>Daño Leve (Rayón / Raspón)</option>
+                <option>Daño Medio (Golpe / Abolladura)</option>
+                <option>Daño Fuerte (Deformación)</option>
+                <option>Reemplazo de pieza</option>
+              </select>
+              <button type="button" onclick="agregarPieza()" class="bg-fmsBlack text-white px-4 rounded-xl text-sm font-bold">+ Agregar</button>
+            </div>
+          </div>
+          <div id="listaPiezasSeleccionadas" class="space-y-2"></div>
+        </div>
+
+        <!-- Tab Limpieza y Detallado -->
+        <div id="panelDet" class="hidden-view space-y-2">
+          <p class="text-xs text-gray-500">Marca los servicios que deseas cotizar:</p>
+          <label class="flex items-center gap-3 p-3 border rounded-xl text-sm"><input type="checkbox" value="Lavado y detallado de interiores" class="chkDet accent-fmsOrange w-4 h-4" /> Lavado y detallado de interiores</label>
+          <label class="flex items-center gap-3 p-3 border rounded-xl text-sm"><input type="checkbox" value="Pulido y encerado (Corrección de pintura)" class="chkDet accent-fmsOrange w-4 h-4" /> Pulido y encerado</label>
+          <label class="flex items-center gap-3 p-3 border rounded-xl text-sm"><input type="checkbox" value="Recubrimiento cerámico" class="chkDet accent-fmsOrange w-4 h-4" /> Recubrimiento cerámico</label>
+          <label class="flex items-center gap-3 p-3 border rounded-xl text-sm"><input type="checkbox" value="Pulido y restauración de faros" class="chkDet accent-fmsOrange w-4 h-4" /> Restauración de faros</label>
+          <label class="flex items-center gap-3 p-3 border rounded-xl text-sm"><input type="checkbox" value="Lavado detallado de motor y chasis" class="chkDet accent-fmsOrange w-4 h-4" /> Lavado detallado de motor y chasis</label>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-gray-600 uppercase mb-1">Fotos del daño (opcional)</label>
+          <input id="inputFotosCot" type="file" accept="image/*" multiple onchange="previsualizarFotos(this, 'previewFotosCot')" class="w-full text-xs text-gray-600 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-orange-100 file:text-fmsOrange file:font-bold" />
+          <div id="previewFotosCot" class="flex flex-wrap gap-2 mt-2"></div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-gray-600 uppercase mb-1">Notas adicionales</label>
+          <textarea id="notasCot" rows="2" placeholder="Detalles extra, urgencia o comentarios..." class="w-full border border-gray-300 rounded-xl px-3 py-2 text-sm focus:ring-2 focus:ring-fmsOrange"></textarea>
+        </div>
+
+        <button type="button" onclick="enviarSolicitud('cotizacion')" class="w-full bg-fmsOrange text-white font-bold py-3.5 rounded-xl shadow-sm">
+          Enviar solicitud de cotización
+        </button>
+      </div>
+    </section>
+
+    <!-- 6. SOLICITAR DIAGNÓSTICO -->
+    <section id="viewDiagnostico" class="hidden-view space-y-4">
+      <div class="bg-white rounded-2xl shadow-sm p-5 space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-lg font-bold">Solicitar diagnóstico</h2>
+          <button type="button" onclick="mostrarVista('viewHub', 'Menú')" class="text-xs font-bold text-gray-500 underline">Volver</button>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-gray-600 uppercase mb-1">Sistema afectado</label>
+          <select id="selSistemaDx" class="w-full border border-gray-300 rounded-xl px-3 py-3 text-sm bg-white focus:ring-2 focus:ring-fmsOrange">
+            <option>Motor</option>
+            <option>Frenos</option>
+            <option>Suspensión / Dirección</option>
+            <option>Transmisión</option>
+            <option>Sistema Eléctrico / Batería</option>
+            <option>Aire Acondicionado (A/C)</option>
+            <option>Testigos encendidos en tablero</option>
+            <option>Ruidos / Vibraciones</option>
+            <option>Otro</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-gray-600 uppercase mb-1">¿Cuándo ocurre?</label>
+          <input id="inputCuandoDx" type="text" placeholder="Ej. Al encender en frío, al frenar, siempre..." class="w-full border border-gray-300 rounded-xl px-3 py-3 text-sm focus:ring-2 focus:ring-fmsOrange" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-gray-600 uppercase mb-1">Descripción de la falla</label>
+          <textarea id="notasDx" rows="3" placeholder="Cuéntanos qué síntomas presenta el vehículo..." class="w-full border border-gray-300 rounded-xl px-3 py-2 text-sm focus:ring-2 focus:ring-fmsOrange"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-gray-600 uppercase mb-1">Fotos o testigo en tablero (opcional)</label>
+          <input id="inputFotosDx" type="file" accept="image/*" multiple onchange="previsualizarFotos(this, 'previewFotosDx')" class="w-full text-xs text-gray-600 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-orange-100 file:text-fmsOrange file:font-bold" />
+          <div id="previewFotosDx" class="flex flex-wrap gap-2 mt-2"></div>
+        </div>
+
+        <button type="button" onclick="enviarSolicitud('diagnostico')" class="w-full bg-fmsOrange text-white font-bold py-3.5 rounded-xl shadow-sm">
+          Enviar solicitud de diagnóstico
+        </button>
+      </div>
+    </section>
+
+    <!-- 7. ANIMACIÓN DE CONFIRMACIÓN (3 VUELTAS + PALOMITA) -->
+    <section id="viewAnimacion" class="hidden-view flex flex-col items-center justify-center py-20 space-y-5 text-center">
+      <div id="animSpinner" class="spinner-3-turns"></div>
+      <div id="animCheck" class="checkmark-circle hidden-view">
+        <svg class="w-12 h-12 text-white" fill="none" stroke="currentColor" stroke-width="4" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+        </svg>
+      </div>
+      <div>
+        <p id="animTitulo" class="text-lg font-bold text-fmsBlack">Procesando tu solicitud...</p>
+        <p id="animFolio" class="text-fmsOrange font-extrabold text-xl mt-1"></p>
+      </div>
+    </section>
+
+    <!-- 8. PANTALLA FINAL -->
+    <section id="viewFinal" class="hidden-view bg-white rounded-2xl shadow-sm p-6 text-center space-y-5">
+      <div class="w-16 h-16 mx-auto rounded-full bg-green-100 text-green-600 flex items-center justify-center">
+        <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+        </svg>
+      </div>
+      <div>
+        <h2 class="text-xl font-bold text-fmsBlack">¡Gracias! En breve nos pondremos en contacto contigo</h2>
+        <p class="text-sm text-gray-500 mt-2">Folio asignado: <span id="finalFolioText" class="font-bold text-fmsOrange"></span></p>
+      </div>
+      <div class="space-y-2 pt-2">
+        <button type="button" onclick="descargarFichaPNG()" class="w-full bg-fmsOrange text-white font-bold py-3 rounded-xl">
+          Descargar ficha (PNG)
+        </button>
+        <button type="button" onclick="reiniciarFlujo()" class="w-full bg-gray-100 text-fmsBlack font-bold py-3 rounded-xl">
+          Salir
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- PLANTILLA OCULTA PARA GENERAR FICHA PNG -->
+  <div id="fichaRenderContainer" style="position:fixed; left:-9999px; top:0; width:540px; background:#FFFFFF; color:#111111; font-family:Arial,sans-serif;">
+    <div style="background:#FF6600; color:#FFFFFF; padding:24px 28px;">
+      <div style="font-size:24px; font-weight:900; font-style:italic; letter-spacing:0.5px;">FMS AUTOMOTIVE SOLUTIONS</div>
+      <div style="font-size:12px; opacity:0.95; margin-top:4px;">COMPROBANTE / EXPEDIENTE DE SOLICITUD</div>
+    </div>
+    <div style="padding:24px 28px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid #F3F4F6; padding-bottom:14px;">
+        <div>
+          <div id="fichaTipo" style="font-size:15px; font-weight:bold; color:#111111;">SOLICITUD</div>
+          <div id="fichaFecha" style="font-size:12px; color:#6B7280; margin-top:3px;"></div>
+        </div>
+        <div id="fichaFolio" style="font-size:20px; font-weight:900; color:#FF6600;"></div>
+      </div>
+
+      <div style="margin-top:16px;">
+        <div style="font-size:11px; font-weight:bold; color:#FF6600; text-transform:uppercase;">Datos del Cliente</div>
+        <div id="fichaCliente" style="font-size:14px; font-weight:bold; margin-top:4px;"></div>
+        <div id="fichaTelefono" style="font-size:13px; color:#374151; margin-top:2px;"></div>
+      </div>
+
+      <div style="margin-top:16px; background:#F9FAFB; padding:12px 14px; border-radius:10px; border-left:4px solid #111111;">
+        <div style="font-size:11px; font-weight:bold; color:#6B7280; text-transform:uppercase;">Vehículo</div>
+        <div id="fichaVehiculo" style="font-size:14px; font-weight:bold; margin-top:4px;"></div>
+        <div id="fichaVehiculoSub" style="font-size:12px; color:#374151; margin-top:2px;"></div>
+      </div>
+
+      <div style="margin-top:16px;">
+        <div style="font-size:11px; font-weight:bold; color:#FF6600; text-transform:uppercase;">Detalle de la Solicitud</div>
+        <ul id="fichaDetalles" style="font-size:13px; color:#111111; margin:8px 0 0 18px; padding:0; line-height:1.5;"></ul>
+        <div id="fichaNotas" style="font-size:12px; color:#374151; margin-top:10px; padding-top:8px; border-top:1px dashed #D1D5DB;"></div>
+      </div>
+
+      <div id="fichaFotos" style="display:flex; flex-wrap:wrap; gap:8px; margin-top:16px;"></div>
+    </div>
+  </div>
+
+  <script>
+    // Configuración de respaldo de WhatsApp (se actualiza si conectas Firestore)
+    let TALLER_WHATSAPP = "524420000000";
+    const ORDEN_BASE_URL = "https://fms-automotive.app/orden/";
+
+    // Catálogo ampliado estilo Guía EBC
+    const VEHICLE_DB = {
+      "Auto / Sedán / Hatchback": {
+        "Nissan": [
+          "Versa Sense 1.6L (Gasolina • Man)",
+          "Versa Advance / Exclusive 1.6L (Gasolina • CVT)",
+          "Sentra Sense 2.0L (Gasolina • Man)",
+          "Sentra Advance / SR 2.0L (Gasolina • CVT)",
+          "March Sense / Advance 1.6L (Gasolina • Man/Aut)",
+          "Altima Advance / SR 2.0T (Gasolina • CVT)",
+          "Leaf (Eléctrico • Aut)",
+          "Otro"
+        ],
+        "Chevrolet": [
+          "Aveo LS / LT 1.5L (Gasolina • Man/Aut)",
+          "Onix LS / LT / Premier 1.0T (Gasolina • Man/Aut)",
+          "Cavalier Turbo 1.3L (Gasolina • Aut)",
+          "Spark 1.4L (Gasolina • Man/CVT)",
+          "Bolt EUV (Eléctrico • Aut)",
+          "Otro"
+        ],
+        "Volkswagen": [
+          "Jetta Trendline / Comfortline 1.4T (Gasolina • Man/Aut)",
+          "Jetta GLI 2.0T (Gasolina • DSG)",
+          "Virtus Trendline / Highline 1.6L / 1.0T (Gasolina • Man/Aut)",
+          "Vento Startline / Highline 1.6L (Gasolina • Man/Aut)",
+          "Polo Track / Highline 1.6L / 1.0T (Gasolina • Man/Aut)",
+          "Golf GTI 2.0T (Gasolina • DSG)",
+          "ID.4 (Eléctrico • Aut)",
+          "Otro"
+        ],
+        "Toyota": [
+          "Corolla Base / LE 2.0L (Gasolina • CVT)",
+          "Corolla LE / XLE 1.8L HEV (Híbrido • CVT)",
+          "Yaris Base / S 1.5L (Gasolina • Man/CVT)",
+          "Prius Base / Premium 1.8L HEV (Híbrido • CVT)",
+          "Camry XLE 2.5L (Gasolina • Aut)",
+          "Camry XLE / XSE 2.5L HEV (Híbrido • CVT)",
+          "Otro"
+        ],
+        "Honda": [
+          "Civic i-Style / Touring 1.5T (Gasolina • CVT)",
+          "Civic Touring HEV 2.0L (Híbrido • e-CVT)",
+          "City Sport / Prime 1.5L (Gasolina • CVT)",
+          "Accord Prime 1.5T (Gasolina • CVT)",
+          "Accord Touring HEV 2.0L (Híbrido • e-CVT)",
+          "Otro"
+        ],
+        "Mazda": [
+          "Mazda 2 i Sport / Signature 1.5L (Gasolina • Man/Aut)",
+          "Mazda 2 i Grand Touring MHEV (Híbrido • Aut)",
+          "Mazda 3 Sedán / Hatchback 2.5L (Gasolina • Man/Aut)",
+          "Mazda 3 Turbo 2.5T (Gasolina • Aut AWD)",
+          "Otro"
+        ],
+        "Kia": [
+          "K3 L / LX / EX 1.6L (Gasolina • Man/Aut)",
+          "K3 GT-Line 2.0L (Gasolina • Aut)",
+          "Rio LX / EX 1.6L (Gasolina • Man/Aut)",
+          "Forte / K4 GT-Line 2.0L / 1.6T (Gasolina • Aut)",
+          "EV6 (Eléctrico • Aut)",
+          "Otro"
+        ],
+        "Hyundai": [
+          "Grand i10 GL / GLS 1.2L (Gasolina • Man/Aut)",
+          "Elantra GLS / Limited 2.0L (Gasolina • CVT)",
+          "Ioniq 5 (Eléctrico • Aut)",
+          "Otro"
+        ],
+        "MG": [
+          "MG5 Style / Excite / Elegance 1.5L (Gasolina • Man/CVT)",
+          "MG GT Style / Alpha 1.5T (Gasolina • DCT)",
+          "MG3 Excite / Elegance 1.5L (Gasolina • Man/CVT)",
+          "MG3 Hybrid+ 1.5L (Híbrido • Aut)",
+          "MG4 (Eléctrico • Aut)",
+          "Otro"
+        ],
+        "BYD": [
+          "Dolphin / Dolphin Mini (Eléctrico • Aut)",
+          "Seal (Eléctrico • Aut)",
+          "King DM-i 1.5L (Híbrido Enchufable • Aut)",
+          "Otro"
+        ],
+        "Mercedes-Benz": [
+          "Clase A A200 / A250 1.3T / 2.0T (Gasolina • Aut DCT)",
+          "Clase C C200 / C300 1.5T / 2.0T MHEV (Híbrido • Aut)",
+          "CLA 200 / 250 1.3T / 2.0T (Gasolina • Aut DCT)",
+          "Clase E E200 / E300 2.0T (Gasolina • Aut)",
+          "EQE / EQS (Eléctrico • Aut)",
+          "Otro"
+        ],
+        "Volvo": [
+          "S60 Recharge T8 2.0T (Híbrido Enchufable • Aut AWD)",
+          "S60 / S90 B5 / B6 MHEV (Híbrido • Aut)",
+          "Otro"
+        ],
+        "BMW": [
+          "Serie 1 118i / 128ti (Gasolina • Aut)",
+          "Serie 2 Gran Coupé / Coupé (Gasolina • Aut)",
+          "Serie 3 320i / 330i 2.0T (Gasolina • Aut)",
+          "Serie 3 330e (Híbrido Enchufable • Aut)",
+          "i4 / i5 (Eléctrico • Aut)",
+          "Otro"
+        ],
+        "Audi": [
+          "A1 Sportback 1.0T / 1.5T (Gasolina • S tronic)",
+          "A3 Sedán / Sportback 1.4T / 2.0T (Gasolina • S tronic)",
+          "A4 / A5 2.0T MHEV (Híbrido • S tronic)",
+          "Otro"
+        ],
+        "SEAT / Cupra": [
+          "Ibiza Reference / Style / FR 1.6L / 1.0T (Gasolina • Man/Aut)",
+          "León Style / FR / Cupra 1.4T / 2.0T (Gasolina • Aut)",
+          "Otro"
+        ],
+        "Renault": [
+          "Kwid Intens / Iconic 1.0L (Gasolina • Man)",
+          "Kwid E-Tech (Eléctrico • Aut)",
+          "Stepway / Logan 1.6L (Gasolina • Man/CVT)",
+          "Otro"
+        ],
+        "Otro": ["Especificar en notas (Gasolina)", "Especificar en notas (Diésel)", "Especificar en notas (Híbrido)", "Especificar en notas (Eléctrico)"]
+      },
+      "SUV / Camioneta": {
+        "Nissan": [
+          "Kicks Sense / Advance / Platinum 1.6L (Gasolina • Man/CVT)",
+          "Kicks e-Power Advance / Platinum (Híbrido • Aut)",
+          "X-Trail Sense / Advance / Platinum 2.5L (Gasolina • CVT)",
+          "X-Trail e-Power Platinum (Híbrido • Aut AWD)",
+          "Pathfinder Advance / Platinum 3.5L (Gasolina • Aut)",
+          "Otro"
+        ],
+        "Toyota": [
+          "RAV4 LE / XLE / Adventure 2.5L (Gasolina • Aut)",
+          "RAV4 Limited HEV 2.5L (Híbrido • CVT AWD)",
+          "Highlander Limited HEV 2.5L (Híbrido • CVT)",
+          "Corolla Cross LE 2.0L (Gasolina • CVT)",
+          "Corolla Cross XLE HEV 1.8L (Híbrido • CVT)",
+          "4Runner SR5 / Limited 4.0L (Gasolina • Aut 4x4)",
+          "Otro"
+        ],
+        "Honda": [
+          "CR-V Turbo / Turbo Plus 1.5T (Gasolina • CVT)",
+          "CR-V Touring HEV 2.0L (Híbrido • e-CVT)",
+          "HR-V Uniq / Sport / Touring 2.0L (Gasolina • CVT)",
+          "Pilot Touring / Black Edition 3.5L (Gasolina • Aut)",
+          "Otro"
+        ],
+        "Mazda": [
+          "CX-3 i / i Sport 2.0L (Gasolina • Aut)",
+          "CX-30 i / i Sport / Signature 2.5L / 2.5T (Gasolina • Aut)",
+          "CX-5 i Sport / Signature 2.5L / 2.5T (Gasolina • Aut AWD)",
+          "CX-50 Signature 2.5T (Gasolina • Aut AWD)",
+          "CX-90 Signature 3.3T MHEV (Híbrido • Aut AWD)",
+          "Otro"
+        ],
+        "Chevrolet": [
+          "Tracker LS / LT / Premier 1.2T (Gasolina • Man/Aut)",
+          "Captiva LT / Premier 1.5T (Gasolina • CVT)",
+          "Equinox RS / Premier 1.5T (Gasolina • Aut)",
+          "Equinox EV (Eléctrico • Aut)",
+          "Suburban / Tahoe LT / High Country 5.3L / 6.2L (Gasolina • Aut)",
+          "Otro"
+        ],
+        "Volkswagen": [
+          "Taos Trendline / Highline 1.4T (Gasolina • Aut)",
+          "Tiguan Trendline / R-Line 1.4T / 2.0T (Gasolina • DSG)",
+          "T-Cross Trendline / Highline 1.0T (Gasolina • Aut)",
+          "Teramont Highline 2.0T / 3.6L (Gasolina • Aut AWD)",
+          "Otro"
+        ],
+        "Kia": [
+          "Seltos EX / SX / SXL 1.5L / 1.4T (Gasolina • CVT/DCT)",
+          "Sportage EX / SXL 2.0L / 2.5L (Gasolina • Aut)",
+          "Sportage Hybrid 1.6T (Híbrido • Aut)",
+          "Sorento EX / SXL 2.5L / 2.5T (Gasolina • Aut)",
+          "Niro EX 1.6L HEV (Híbrido • DCT)",
+          "Otro"
+        ],
+        "Jeep": [
+          "Wrangler Sport / Rubicon 3.6L / 2.0T (Gasolina • Aut 4x4)",
+          "Wrangler 4xe 2.0T (Híbrido Enchufable • Aut 4x4)",
+          "Grand Cherokee Limited / Overland 3.6L (Gasolina • Aut 4x4)",
+          "Grand Cherokee 4xe 2.0T (Híbrido Enchufable • Aut 4x4)",
+          "Otro"
+        ],
+        "BYD": [
+          "Song Plus DM-i 1.5L (Híbrido Enchufable • Aut)",
+          "Yuan Plus EV (Eléctrico • Aut)",
+          "Tang EV (Eléctrico • Aut AWD)",
+          "Otro"
+        ],
+        "Mercedes-Benz": [
+          "GLA 200 / 250 1.3T / 2.0T (Gasolina • Aut DCT)",
+          "GLB 200 / 250 1.3T / 2.0T (Gasolina • Aut DCT)",
+          "GLC 300 2.0T MHEV (Híbrido • Aut 4MATIC)",
+          "GLE 450 3.0T MHEV (Híbrido • Aut 4MATIC)",
+          "EQA / EQB / EQE SUV (Eléctrico • Aut)",
+          "Otro"
+        ],
+        "Volvo": [
+          "EX30 / EX40 / XC40 Recharge (Eléctrico • Aut)",
+          "XC40 B4 / B5 MHEV (Híbrido • Aut)",
+          "XC60 / XC90 B5 / B6 MHEV (Híbrido • Aut AWD)",
+          "XC60 / XC90 Recharge T8 (Híbrido Enchufable • Aut AWD)",
+          "Otro"
+        ],
+        "BMW": [
+          "X1 / X2 sDrive18i / sDrive20i (Gasolina • Aut)",
+          "X3 / X4 / X5 sDrive / xDrive (Gasolina • Aut)",
+          "X3 / X5 xDrive30e / xDrive50e (Híbrido Enchufable • Aut)",
+          "iX1 / iX (Eléctrico • Aut)",
+          "Otro"
+        ],
+        "Audi": [
+          "Q2 / Q3 1.4T / 2.0T (Gasolina • S tronic)",
+          "Q5 / Q7 / Q8 2.0T / 3.0T MHEV (Híbrido • Tiptronic/S tronic)",
+          "Q8 e-tron (Eléctrico • Aut)",
+          "Otro"
+        ],
+        "Renault": [
+          "Kardian 1.0T (Gasolina • Aut EDC)",
+          "Duster 1.6L / 1.3T (Gasolina • Man/CVT)",
+          "Koleos 2.5L (Gasolina • CVT)",
+          "Otro"
+        ],
+        "Peugeot": [
+          "2008 / 3008 / 5008 1.2T / 1.6T (Gasolina • Aut)",
+          "3008 / 5008 Hybrid / GT (Híbrido • Aut)",
+          "Otro"
+        ],
+        "Otro": ["Especificar en notas (Gasolina)", "Especificar en notas (Diésel)", "Especificar en notas (Híbrido)", "Especificar en notas (Eléctrico)"]
+      },
+      "Pickup / Comercial": {
+        "Nissan": [
+          "NP300 Chasis Cabina 2.5L (Gasolina • Man)",
+          "NP300 Estacas / Pick Up 2.5L (Gasolina • Man)",
+          "Frontier SE / XE / LE Doble Cabina 2.5L (Gasolina • Man/Aut)",
+          "Frontier PRO-4X / Platinum 2.5L TD (Diésel • Aut 4x4)",
+          "Urvan Panel / Pasajeros 2.5L (Gasolina • Man)",
+          "Urvan Panel / Pasajeros 2.5L TD (Diésel • Man)",
+          "Otro"
+        ],
+        "Toyota": [
+          "Hilux Chasis / Doble Cabina Base 2.7L (Gasolina • Man)",
+          "Hilux SR / SRV / DSL 2.8L TD (Diésel • Man/Aut 4x4)",
+          "Tacoma SR / Sport / TRD 2.4T (Gasolina • Aut 4x4)",
+          "Tacoma i-FORCE MAX 2.4T (Híbrido • Aut 4x4)",
+          "Hiace Carga / Pasajeros 3.5L (Gasolina • Man/Aut)",
+          "Hiace Carga / Pasajeros 2.8L TD (Diésel • Man)",
+          "Otro"
+        ],
+        "Ford": [
+          "Ranger XL / XLT 2.3T / 2.5L (Gasolina • Man/Aut)",
+          "Ranger XLT / Wildtrak 2.0L / 3.0L V6 TD (Diésel • Aut 4x4)",
+          "F-150 / Lobo XLT / Lariat / Raptor 3.5T / 5.0L (Gasolina • Aut 4x4)",
+          "F-150 PowerBoost 3.5T (Híbrido • Aut 4x4)",
+          "Transit Van Carga / Pasajeros 3.5L (Gasolina • Aut)",
+          "Transit Van Carga 2.0L TD (Diésel • Man)",
+          "Otro"
+        ],
+        "Chevrolet": [
+          "S10 Max Chasis / Doble Cabina 2.4L (Gasolina • Man)",
+          "S10 Max Turbo 2.0T (Gasolina • Aut 4x4)",
+          "S10 Max Doble Cabina 2.0L TD (Diésel • Man 4x4)",
+          "Silverado / Cheyenne 2.7T / 5.3L / 6.2L (Gasolina • Aut 4x4)",
+          "Silverado Duramax 3.0L TD (Diésel • Aut 4x4)",
+          "Otro"
+        ],
+        "RAM": [
+          "RAM 700 SLT / Bighorn / Laramie 1.3L (Gasolina • Man/CVT)",
+          "RAM 1200 Tradesman / Laramie 2.4T (Gasolina • Man/Aut)",
+          "RAM 1500 Bighorn / Laramie / Rebel 3.6L / 5.7L (Gasolina • Aut 4x4)",
+          "RAM 2500 / 4000 Chasis 6.4L HEMI (Gasolina • Aut)",
+          "RAM 2500 / 4000 Cummins 6.7L TD (Diésel • Aut 4x4)",
+          "Otro"
+        ],
+        "Volkswagen": [
+          "Saveiro Robust / Extreme 1.6L (Gasolina • Man)",
+          "Amarok Highline / Extreme 3.0L V6 TD (Diésel • Aut 4x4)",
+          "Crafter Cargo / Pasajeros 2.0L TD (Diésel • Man)",
+          "Otro"
+        ],
+        "Mitsubishi": [
+          "L200 GLX 2.4L (Gasolina • Man)",
+          "L200 GLS / GSR 2.4L TD (Diésel • Man/Aut 4x4)",
+          "Otro"
+        ],
+        "Isuzu": [
+          "ELF 100 / 200 / 300 Chasis 3.0L TD (Diésel • Man)",
+          "ELF 400 / 500 / 600 Chasis 5.2L TD (Diésel • Man/Aut)",
+          "Otro"
+        ],
+        "Mercedes-Benz": [
+          "Sprinter Carga / Pasajeros 2.0L TD (Diésel • Man/Aut)",
+          "eSprinter (Eléctrico • Aut)",
+          "Otro"
+        ],
+        "Otro": ["Especificar en notas (Gasolina)", "Especificar en notas (Diésel)", "Especificar en notas (Gas LP)", "Especificar en notas (Eléctrico)"]
+      },
+      "Motocicleta / Cuatrimoto": {
+        "Italika": [
+          "FT125 / FT150 / FT180 / FT250 (Gasolina • Man)",
+          "DM150 / DM200 / DM250 (Gasolina • Man)",
+          "WS150 / WS175 / Vitalia (Gasolina • Aut)",
+          "Vort-X 200 / 250 / 300 (Gasolina • Man)",
+          "ATV150 / ATV180 / ATV250 (Gasolina • Aut)",
+          "Voltium (Eléctrico • Aut)",
+          "Otro"
+        ],
+        "Honda": [
+          "Cargo 150 / Tool 125 / GL150 (Gasolina • Man)",
+          "CB125F / CB190R / CBR500R (Gasolina • Man)",
+          "XR150L / XR190L / CRF250 (Gasolina • Man)",
+          "TRX250 / TRX420 / Rancher (Gasolina • Man/Aut 4x4)",
+          "Otro"
+        ],
+        "Yamaha": [
+          "FZ-S / FZ25 / MT-03 / MT-07 (Gasolina • Man)",
+          "R15 / R3 / R6 / R7 (Gasolina • Man)",
+          "XTZ125 / XTZ150 / XTZ250 (Gasolina • Man)",
+          "NMAX / XMAX / Ray ZR (Gasolina • Aut)",
+          "Otro"
+        ],
+        "Bajaj": [
+          "Pulsar NS125 / NS160 / NS200 / N250 (Gasolina • Man)",
+          "Dominar 250 / 400 (Gasolina • Man)",
+          "Boxer 150 / Platina 100 / 125 (Gasolina • Man)",
+          "Otro"
+        ],
+        "Suzuki": [
+          "Gixxer 150 / 250 / SF (Gasolina • Man)",
+          "GN125 / EN125 / Huracán (Gasolina • Man)",
+          "V-Strom 250 / 650 / 1050 (Gasolina • Man)",
+          "Otro"
+        ],
+        "Otro": ["Especificar en notas (Gasolina)", "Especificar en notas (Eléctrico)"]
+      },
+      "Camión / Tractocamión / Autobús": {
+        "Kenworth": [
+          "T680 / T680 Next Gen Cummins X15 (Diésel • Man/Aut)",
+          "T880 / T800 Cummins X15 (Diésel • Man/Aut)",
+          "T380 / T480 Paccar PX-7 / PX-9 (Diésel • Man/Aut)",
+          "Otro"
+        ],
+        "Freightliner": [
+          "Cascadia DD13 / DD15 (Diésel • Man/Aut)",
+          "M2 106 Cummins ISB / DD8 (Diésel • Man/Aut)",
+          "FL 360 Cab-Over (Diésel • Man)",
+          "eCascadia (Eléctrico • Aut)",
+          "Otro"
+        ],
+        "International": [
+          "LT / Lonestar Cummins X15 (Diésel • Man/Aut)",
+          "MV / HV Cummins B6.7 / L9 (Diésel • Man/Aut)",
+          "ProStar / 9400i (Diésel • Man)",
+          "Otro"
+        ],
+        "Hino": [
+          "Serie 300 514 / 616 / 816 (Diésel • Man/Aut)",
+          "Serie 300 Hybrid (Híbrido • Aut)",
+          "Serie 500 1018 / 1524 / 1727 (Diésel • Man/Aut)",
+          "Otro"
+        ],
+        "Mercedes-Benz": [
+          "Sprinter Pasaje Urbano / Turismo 2.0L TD (Diésel • Man/Aut)",
+          "LO 916 / MBO 1321 / 1421 (Diésel • Man)",
+          "OF 1321 / 1421 / OH 1621 (Diésel • Man)",
+          "O 500 RS / RSD / OC 500 RF (Diésel • Aut)",
+          "Actros / Atego (Diésel • Aut)",
+          "Otro"
+        ],
+        "Volvo Trucks / Buses": [
+          "VNL 760 / 860 D13 (Diésel • Aut I-Shift)",
+          "FH / FM D13K (Diésel • Aut I-Shift)",
+          "FE / FL (Diésel • Aut)",
+          "Autobús Volvo 9800 / B8R (Diésel • Aut)",
+          "Otro"
+        ],
+        "MAN / Volkswagen Camiones": [
+          "Delivery 9.170 / 11.180 (Diésel • Man/Aut)",
+          "Constellation 17.280 / 24.280 (Diésel • Man)",
+          "MAN TGX (Diésel • Aut)",
+          "Otro"
+        ],
+        "Scania": [
+          "Serie R / S V8 / Super (Diésel • Aut)",
+          "Serie G Gas (Gas Natural • Aut)",
+          "Otro"
+        ],
+        "Otro": ["Especificar en notas (Diésel)", "Especificar en notas (Gas Natural)", "Especificar en notas (Gas LP)", "Especificar en notas (Eléctrico)"]
+      },
+      "Maquinaria Pesada": {
+        "Caterpillar (CAT)": [
+          "Excavadora 320 / 323 / 336 (Diésel • Hidráulica)",
+          "Retroexcavadora 416 / 420 / 430 (Diésel • 4x4)",
+          "Cargador Frontal 950 / 966 / 980 (Diésel • Powershift)",
+          "Motoconformadora 120 / 140 (Diésel • Powershift)",
+          "Bulldozer D6 / D8 (Diésel • Hidrostático)",
+          "Minicargador 226 / 236 / 262 (Diésel • Hidrostático)",
+          "Otro"
+        ],
+        "John Deere": [
+          "Retroexcavadora 310 / 410 (Diésel • 4x4)",
+          "Excavadora 130G / 210G / 350G (Diésel • Hidráulica)",
+          "Cargador Frontal 544 / 644 (Diésel • Powershift)",
+          "Tractor Agrícola 5E / 6M / 6R (Diésel • Man/Aut)",
+          "Otro"
+        ],
+        "Komatsu": [
+          "Excavadora PC200 / PC300 (Diésel • Hidráulica)",
+          "Excavadora HB215 (Híbrido • Hidráulica)",
+          "Cargador Frontal WA380 / WA470 (Diésel • Aut)",
+          "Bulldozer D65 / D85 (Diésel • Torqflow)",
+          "Otro"
+        ],
+        "Case": [
+          "Retroexcavadora 580N / 580SN (Diésel • 4x4)",
+          "Minicargador SR175 / SR210 (Diésel • Hidrostático)",
+          "Cargador Frontal 621G / 721G (Diésel • Powershift)",
+          "Otro"
+        ],
+        "JCB": [
+          "Retroexcavadora 3CX / 4CX (Diésel • 4x4)",
+          "Manipulador Telescópico 535 / 540 (Diésel • 4x4)",
+          "Minicargador (Diésel • Hidrostático)",
+          "Otro"
+        ],
+        "Bobcat": [
+          "Minicargador S570 / S650 / S770 (Diésel • Hidrostático)",
+          "Miniexcavadora E35 / E50 (Diésel • Hidráulica)",
+          "Otro"
+        ],
+        "Toyota Montacargas": [
+          "Montacargas Serie 8FGU (Gas LP • Aut)",
+          "Montacargas Serie 8FGU (Gasolina • Aut)",
+          "Montacargas Serie 8FD (Diésel • Aut)",
+          "Montacargas Serie 8FBE (Eléctrico • Aut)",
+          "Otro"
+        ],
+        "Hyster / Yale": [
+          "Montacargas Fortis (Gas LP • Aut)",
+          "Montacargas (Diésel • Aut)",
+          "Montacargas (Eléctrico • Aut)",
+          "Otro"
+        ],
+        "Genie / JLG": [
+          "Plataforma de Tijera (Eléctrico • Hidráulico)",
+          "Brazo Articulado (Diésel • 4x4)",
+          "Brazo Articulado (Híbrido • Aut)",
+          "Brazo Articulado (Eléctrico • Aut)",
+          "Otro"
+        ],
+        "Otro": ["Especificar en notas (Diésel)", "Especificar en notas (Gasolina)", "Especificar en notas (Gas LP)", "Especificar en notas (Eléctrico)", "Especificar en notas (Híbrido)"]
+      }
+    };
+
+    // Estado en memoria
+    let usuario = JSON.parse(localStorage.getItem('fms_user') || 'null');
+    let garaje = JSON.parse(localStorage.getItem('fms_garage') || '[]');
+    let vehiculoActivo = null;
+    let piezasHP = [];
+    let fotosDataUrls = [];
+    let ultimaSolicitud = null;
+
+    // Inicialización
+    window.addEventListener('DOMContentLoaded', () => {
+      cargarSelectoresBase();
+      if (usuario && usuario.nombre && usuario.telefono) {
+        document.getElementById('savedUserNameText').textContent = usuario.nombre;
+        document.getElementById('savedUserPhoneText').textContent = usuario.telefono;
+        document.getElementById('inputNombre').value = usuario.nombre;
+        document.getElementById('inputTelefono').value = usuario.telefono;
+        document.getElementById('userSavedBanner').classList.remove('hidden-view');
+        document.getElementById('userFormFields').classList.add('hidden-view');
+      }
+    });
+
+    function mostrarVista(id, badge) {
+      document.querySelectorAll('main > section').forEach(s => s.classList.add('hidden-view'));
+      document.getElementById(id).classList.remove('hidden-view');
+      document.getElementById('headerStepBadge').textContent = badge;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function habilitarEdicionUsuario() {
+      document.getElementById('userSavedBanner').classList.add('hidden-view');
+      document.getElementById('userFormFields').classList.remove('hidden-view');
+    }
+
+    function continuarDesdeIdentificacion() {
+      const nombre = document.getElementById('inputNombre').value.trim();
+      const telefono = document.getElementById('inputTelefono').value.replace(/\D/g, '');
+      if (!nombre || telefono.length < 10) {
+        alert("Ingresa tu nombre y un número de WhatsApp válido de 10 dígitos.");
+        return;
+      }
+      usuario = { nombre, telefono };
+      localStorage.setItem('fms_user', JSON.stringify(usuario));
+
+      if (garaje.length === 0) {
+        mostrarVista('viewVehiculoForm', 'Vehículo');
+      } else {
+        renderGaraje();
+        mostrarVista('viewGaraje', 'Garaje');
+      }
+    }
+
+    function renderGaraje() {
+      const cont = document.getElementById('listaGaraje');
+      cont.innerHTML = '';
+      garaje.forEach((v, idx) => {
+        const card = document.createElement('div');
+        card.className = "border border-gray-200 rounded-xl p-3 flex items-center justify-between gap-2";
+        card.innerHTML = `
+          <div class="flex-1 cursor-pointer" onclick="seleccionarVehiculo(${idx})">
+            <p class="text-sm font-bold text-fmsBlack">${v.marca} ${v.modelo}</p>
+            <p class="text-xs text-gray-500">${v.tipo} • ${v.anio} • ${v.color}</p>
+          </div>
+          <button type="button" onclick="eliminarVehiculo(${idx})" class="text-xs font-bold text-red-600 bg-red-50 px-2.5 py-1.5 rounded-lg">Eliminar</button>
+        `;
+        cont.appendChild(card);
+      });
+      document.getElementById('btnNuevoVehiculo').classList.toggle('hidden-view', garaje.length >= 3);
+    }
+
+    function seleccionarVehiculo(idx) {
+      vehiculoActivo = garaje[idx];
+      actualizarHub();
+      mostrarVista('viewHub', 'Menú');
+    }
+
+    function eliminarVehiculo(idx) {
+      if (confirm("¿Seguro que deseas eliminar este vehículo de tu garaje?")) {
+        garaje.splice(idx, 1);
+        localStorage.setItem('fms_garage', JSON.stringify(garaje));
+        if (garaje.length === 0) {
+          mostrarVista('viewVehiculoForm', 'Vehículo');
+        } else {
+          renderGaraje();
+        }
+      }
+    }
+
+    function irAFormularioVehiculo() {
+      mostrarVista('viewVehiculoForm', 'Vehículo');
+    }
+
+    function volverAGarajeOSegunEstado() {
+      if (garaje.length > 0) {
+        renderGaraje();
+        mostrarVista('viewGaraje', 'Garaje');
+      } else {
+        mostrarVista('viewIdentificacion', 'Inicio');
+      }
+    }
+
+    function cargarSelectoresBase() {
+      const selTipo = document.getElementById('selTipo');
+      selTipo.innerHTML = Object.keys(VEHICLE_DB).map(t => `<option value="${t}">${t}</option>`).join('');
+      const selAnio = document.getElementById('selAnio');
+      let anios = '';
+      for (let y = 2027; y >= 1995; y--) anios += `<option value="${y}">${y}</option>`;
+      selAnio.innerHTML = anios;
+      cargarMarcas();
+    }
+
+    function cargarMarcas() {
+      const tipo = document.getElementById('selTipo').value;
+      const marcas = Object.keys(VEHICLE_DB[tipo] || {});
+      document.getElementById('selMarca').innerHTML = marcas.map(m => `<option value="${m}">${m}</option>`).join('');
+      cargarModelos();
+    }
+
+    function cargarModelos() {
+      const tipo = document.getElementById('selTipo').value;
+      const marca = document.getElementById('selMarca').value;
+      const modelos = (VEHICLE_DB[tipo] && VEHICLE_DB[tipo][marca]) || ["Otro"];
+      document.getElementById('selModelo').innerHTML = modelos.map(m => `<option value="${m}">${m}</option>`).join('');
+      verificarOtroModelo();
+    }
+
+    function verificarOtroModelo() {
+      const mod = document.getElementById('selModelo').value;
+      const esOtro = mod === "Otro" || mod.startsWith("Especificar");
+      document.getElementById('wrapModeloOtro').classList.toggle('hidden-view', !esOtro);
+    }
+
+    function guardarYUsarVehiculo() {
+      const tipo = document.getElementById('selTipo').value;
+      const marca = document.getElementById('selMarca').value;
+      let modelo = document.getElementById('selModelo').value;
+      const modOtro = document.getElementById('inputModeloOtro').value.trim();
+      if ((modelo === "Otro" || modelo.startsWith("Especificar")) && modOtro) {
+        modelo = modOtro;
+      }
+      const anio = document.getElementById('selAnio').value;
+      const color = document.getElementById('inputColor').value.trim() || "No especificado";
+
+      vehiculoActivo = { tipo, marca, modelo, anio, color };
+      if (garaje.length < 3) {
+        garaje.push(vehiculoActivo);
+        localStorage.setItem('fms_garage', JSON.stringify(garaje));
+      }
+      actualizarHub();
+      mostrarVista('viewHub', 'Menú');
+    }
+
+    function actualizarHub() {
+      document.getElementById('hubVehiculoTexto').textContent = `${vehiculoActivo.marca} ${vehiculoActivo.modelo}`;
+      document.getElementById('hubVehiculoSub').textContent = `${vehiculoActivo.tipo} • ${vehiculoActivo.anio} • Color: ${vehiculoActivo.color}`;
+    }
+
+    function abrirCotizacion() {
+      piezasHP = [];
+      fotosDataUrls = [];
+      document.getElementById('listaPiezasSeleccionadas').innerHTML = '';
+      document.getElementById('previewFotosCot').innerHTML = '';
+      document.getElementById('notasCot').value = '';
+      document.querySelectorAll('.chkDet').forEach(c => c.checked = false);
+      mostrarVista('viewCotizacion', 'Cotización');
+    }
+
+    function abrirDiagnostico() {
+      fotosDataUrls = [];
+      document.getElementById('previewFotosDx').innerHTML = '';
+      document.getElementById('inputCuandoDx').value = '';
+      document.getElementById('notasDx').value = '';
+      mostrarVista('viewDiagnostico', 'Diagnóstico');
+    }
+
+    function cambiarTabCotizacion(tab) {
+      const esHP = tab === 'hp';
+      document.getElementById('panelHP').classList.toggle('hidden-view', !esHP);
+      document.getElementById('panelDet').classList.toggle('hidden-view', esHP);
+      document.getElementById('tabHP').className = esHP ? "py-2 rounded-lg text-xs font-bold bg-fmsOrange text-white" : "py-2 rounded-lg text-xs font-bold text-gray-600";
+      document.getElementById('tabDet').className = !esHP ? "py-2 rounded-lg text-xs font-bold bg-fmsOrange text-white" : "py-2 rounded-lg text-xs font-bold text-gray-600";
+    }
+
+    function agregarPieza() {
+      const p = document.getElementById('selPieza').value;
+      const d = document.getElementById('selDanio').value;
+      piezasHP.push(`${p} — ${d}`);
+      renderPiezasHP();
+    }
+
+    function renderPiezasHP() {
+      const cont = document.getElementById('listaPiezasSeleccionadas');
+      cont.innerHTML = piezasHP.map((item, i) => `
+        <div class="flex items-center justify-between bg-orange-50 border border-orange-200 rounded-xl px-3 py-2 text-xs">
+          <span class="font-semibold text-fmsBlack">${item}</span>
+          <button type="button" onclick="piezasHP.splice(${i},1);renderPiezasHP();" class="text-red-600 font-bold ml-2">X</button>
+        </div>
+      `).join('');
+    }
+
+    function previsualizarFotos(input, contId) {
+      const cont = document.getElementById(contId);
+      cont.innerHTML = '';
+      fotosDataUrls = [];
+      Array.from(input.files).slice(0, 4).forEach(file => {
+        const reader = new FileReader();
+        reader.onload = e => {
+          fotosDataUrls.push(e.target.result);
+          const img = document.createElement('img');
+          img.src = e.target.result;
+          img.className = "w-16 h-16 object-cover rounded-lg border";
+          cont.appendChild(img);
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function generarFolio(tipo) {
+      const num = Math.floor(100000 + Math.random() * 900000);
+      return tipo === 'diagnostico' ? `FMS-DX-${num}` : `FMS-${num}`;
+    }
+
+    function enviarSolicitud(tipo) {
+      let detalles = [];
+      let notas = '';
+      if (tipo === 'cotizacion') {
+        detalles.push(...piezasHP);
+        document.querySelectorAll('.chkDet:checked').forEach(c => detalles.push(c.value));
+        notas = document.getElementById('notasCot').value.trim();
+        if (detalles.length === 0 && !notas) {
+          alert("Agrega al menos una pieza, un servicio o una nota para cotizar.");
+          return;
+        }
+      } else {
+        const sys = document.getElementById('selSistemaDx').value;
+        const cuando = document.getElementById('inputCuandoDx').value.trim();
+        notas = document.getElementById('notasDx').value.trim();
+        detalles.push(`Sistema: ${sys}`);
+        if (cuando) detalles.push(`Cuándo ocurre: ${cuando}`);
+      }
+
+      const folio = generarFolio(tipo);
+      const fecha = new Date().toLocaleString('es-MX', { dateStyle: 'medium', timeStyle: 'short' });
+
+      ultimaSolicitud = {
+        folio, tipo, estado: 'Pendiente', fecha,
+        clienteNombre: usuario.nombre,
+        clienteTelefono: usuario.telefono,
+        vehiculo: vehiculoActivo,
+        detalles, notas,
+        fotos: [...fotosDataUrls]
+      };
+
+      // Aquí podrás conectar Firebase Firestore en el futuro:
+      // db.collection("solicitudes").doc(folio).set(ultimaSolicitud);
+
+      iniciarAnimacionConfirmacion(ultimaSolicitud);
+    }
+
+    function iniciarAnimacionConfirmacion(sol) {
+      document.getElementById('animSpinner').classList.remove('hidden-view');
+      document.getElementById('animCheck').classList.add('hidden-view');
+      document.getElementById('animTitulo').textContent = "Procesando tu solicitud...";
+      document.getElementById('animFolio').textContent = "";
+      mostrarVista('viewAnimacion', 'Enviando');
+
+      // Después de las 3 vueltas (~2.4s), muestra la palomita verde y dispara ficha PNG + WhatsApp
+      setTimeout(async () => {
+        document.getElementById('animSpinner').classList.add('hidden-view');
+        document.getElementById('animCheck').classList.remove('hidden-view');
+        document.getElementById('animTitulo').textContent = "¡Solicitud lista!";
+        document.getElementById('animFolio').textContent = sol.folio;
+
+        await descargarFichaPNG();
+
+        setTimeout(() => {
+          document.getElementById('finalFolioText').textContent = sol.folio;
+          mostrarVista('viewFinal', 'Listo');
+
+          const tipoTexto = sol.tipo === 'diagnostico' ? 'Diagnóstico' : 'Cotización';
+          const mensaje = `Hola FMS Automotive Solutions, envié una solicitud de *${tipoTexto}* con folio *${sol.folio}*.\nVer orden: ${ORDEN_BASE_URL}${sol.folio}`;
+          window.location.href = `https://wa.me/${TALLER_WHATSAPP}?text=${encodeURIComponent(mensaje)}`;
+        }, 900);
+      }, 2400);
+    }
+
+    async function descargarFichaPNG() {
+      if (!ultimaSolicitud) return;
+      const s = ultimaSolicitud;
+      document.getElementById('fichaTipo').textContent = s.tipo === 'diagnostico' ? 'SOLICITUD DE DIAGNÓSTICO' : 'SOLICITUD DE COTIZACIÓN';
+      document.getElementById('fichaFecha').textContent = s.fecha;
+      document.getElementById('fichaFolio').textContent = s.folio;
+      document.getElementById('fichaCliente').textContent = s.clienteNombre;
+      document.getElementById('fichaTelefono').textContent = `WhatsApp: ${s.clienteTelefono}`;
+      document.getElementById('fichaVehiculo').textContent = `${s.vehiculo.marca} ${s.vehiculo.modelo}`;
+      document.getElementById('fichaVehiculoSub').textContent = `${s.vehiculo.tipo} • Año: ${s.vehiculo.anio} • Color: ${s.vehiculo.color}`;
+      document.getElementById('fichaDetalles').innerHTML = s.detalles.map(d => `<li>${d}</li>`).join('');
+      document.getElementById('fichaNotas').textContent = s.notas ? `Notas: ${s.notas}` : '';
+
+      const fCont = document.getElementById('fichaFotos');
+      fCont.innerHTML = s.fotos.map(url => `<img src="${url}" style="width:100px;height:100px;object-fit:cover;border-radius:8px;border:1px solid #ddd;" />`).join('');
+
+      const nodo = document.getElementById('fichaRenderContainer');
+      const canvas = await html2canvas(nodo, { scale: 2, backgroundColor: '#FFFFFF' });
+      const link = document.createElement('a');
+      link.download = `FMS_${s.folio}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    }
+
+    function reiniciarFlujo() {
+      ultimaSolicitud = null;
+      mostrarVista('viewIdentificacion', 'Inicio');
+    }
+  </script>
+</body>
+</html>

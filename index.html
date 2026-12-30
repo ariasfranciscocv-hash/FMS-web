@@ -395,10 +395,31 @@
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app, "ai-studio-android-fmsautom-86eb8938-4948-48d2-a15b-5869be4c0e62");
 
-    window.guardarSolicitudFirestore = (folio, data) => {
+        window.guardarSolicitudFirestore = (folio, data) => {
+      const vehiculoTxt = data.vehiculo
+        ? `${data.vehiculo.marca} ${data.vehiculo.modelo} (${data.vehiculo.anio}, ${data.vehiculo.color})`
+        : "No especificado";
+
+      const detallesTxt = Array.isArray(data.detalles) && data.detalles.length > 0
+        ? data.detalles.join(" | ")
+        : "";
+      const notasTxt = data.notas ? ` — Notas: ${data.notas}` : "";
+
       return setDoc(doc(db, "solicitudes", folio), {
-        ...data,
-        createdAt: serverTimestamp()
+        userId: "web-client",
+        clientName: data.clienteNombre || "Cliente Web",
+        clientPhone: data.clienteTelefono || "",
+        vehicleInfo: vehiculoTxt,
+        category: data.tipo === "diagnostico" ? "Diagnóstico" : "Cotización",
+        faultOrService: (detallesTxt + notasTxt).substring(0, 1000),
+        date: data.fecha || new Date().toLocaleDateString("es-MX"),
+        status: "Nueva",
+        diagnosis: "",
+        quoteAmount: 0,
+        internalNotes: `Folio web: ${folio}`,
+        photos: [],
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp()
       });
     };
     </script>

@@ -6,8 +6,6 @@
   <title>FMS Automotive Solutions</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
   
   <script>
     tailwind.config = {
@@ -380,10 +378,12 @@
     </div>
   </div>
 
-  <script>
-        // Conexión a Firebase (mismo proyecto que FMS Taller y App Cliente)
+    <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, doc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
     const firebaseConfig = {
-      apiKey: "TU_API_KEY_AQUI",
+      apiKey: "AIzaSyCnGiSju31rA0QR9x-7D73mPWzp6JvCop4",
       authDomain: "gen-lang-client-0602975484.firebaseapp.com",
       databaseURL: "https://gen-lang-client-0602975484-default-rtdb.firebaseio.com",
       projectId: "gen-lang-client-0602975484",
@@ -391,10 +391,21 @@
       messagingSenderId: "993753698958",
       appId: "1:993753698958:web:30c2f10cd2c26ec8d9efdf"
     };
-    firebase.initializeApp(firebaseConfig);
-    const db = firebase.firestore();
 
-    // Configuración de respaldo de WhatsApp (se actualiza si conectas Firestore)
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app, "ai-studio-android-fmsautom-86eb8938-4948-48d2-a15b-5869be4c0e62");
+
+    window.guardarSolicitudFirestore = (folio, data) => {
+      return setDoc(doc(db, "solicitudes", folio), {
+        ...data,
+        createdAt: serverTimestamp()
+      });
+    };
+    </script>
+
+    <script> 
+
+   // Configuración de respaldo de WhatsApp (se actualiza si conectas Firestore)
     let TALLER_WHATSAPP = "524420000000";
     const ORDEN_BASE_URL = "https://fms-automotive.app/orden/";
 
@@ -1106,12 +1117,12 @@
         detalles, notas,
         fotos: [...fotosDataUrls]
       };
-
-      // Guarda la solicitud en Firestore (misma colección "solicitudes")
-      db.collection("solicitudes").doc(folio).set({
-        ...ultimaSolicitud,
-        createdAt: firebase.firestore.FieldValue.serverTimestamp()
-      }).catch(err => console.error("Error al guardar en Firestore:", err));
+      
+   // Guarda la solicitud en la base de datos exacta de FMS Taller
+   if (window.guardarSolicitudFirestore) {
+     window.guardarSolicitudFirestore(folio, ultimaSolicitud)
+       .catch(err => console.error("Error al guardar en Firestore:", err));
+   }
       
       iniciarAnimacionConfirmacion(ultimaSolicitud);
     }

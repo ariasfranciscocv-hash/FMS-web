@@ -348,6 +348,343 @@
       "Maquinaria Pesada": {
         "Caterpillar (CAT)": ["Excavadora 320 / 323 / 336 (Diésel • Hidráulica)", "Retroexcavadora 416 / 420 / 430 (Diésel • 4x4)", "Cargador Frontal 950 / 966 / 980 (Diésel • Powershift)", "Motoconformadora 120 / 140 (Diésel • Powershift)", "Bulldozer D6 / D8 (Diésel • Hidrostático)", "Minicargador 226 / 236 / 262 (Diésel • Hidrostático)", "Otro"],
         "John Deere": ["Retroexcavadora 310 / 410 (Diésel • 4x4)", "Excavadora 130G / 210G / 350G (Diésel • Hidráulica)", "Cargador Frontal 544 / 644 (Diésel • Powershift)", "Tractor Agrícola 5E / 6M / 6R (Diésel • Man/Aut)", "Otro"],
-        "Komatsu": ["Excavadora PC
+                "Komatsu": ["Excavadora PC200 / PC300 (Diésel • Hidráulica)", "Excavadora HB215 (Híbrido • Hidráulica)", "Cargador Frontal WA380 / WA470 (Diésel • Aut)", "Bulldozer D65 / D85 (Diésel • Torqflow)", "Otro"],
+        "Case": ["Retroexcavadora 580N / 580SN (Diésel • 4x4)", "Minicargador SR175 / SR210 (Diésel • Hidrostático)", "Cargador Frontal 621G / 721G (Diésel • Powershift)", "Otro"],
+        "JCB": ["Retroexcavadora 3CX / 4CX (Diésel • 4x4)", "Manipulador Telescópico 535 / 540 (Diésel • 4x4)", "Minicargador (Diésel • Hidrostático)", "Otro"],
+        "Bobcat": ["Minicargador S570 / S650 / S770 (Diésel • Hidrostático)", "Miniexcavadora E35 / E50 (Diésel • Hidráulica)", "Otro"],
+        "Toyota Montacargas": ["Montacargas Serie 8FGU (Gas LP • Aut)", "Montacargas Serie 8FGU (Gasolina • Aut)", "Montacargas Serie 8FD (Diésel • Aut)", "Montacargas Serie 8FBE (Eléctrico • Aut)", "Otro"],
+        "Hyster / Yale": ["Montacargas Fortis (Gas LP • Aut)", "Montacargas (Diésel • Aut)", "Montacargas (Eléctrico • Aut)", "Otro"],
+        "Genie / JLG": ["Plataforma de Tijera (Eléctrico • Hidráulico)", "Brazo Articulado (Diésel • 4x4)", "Brazo Articulado (Híbrido • Aut)", "Brazo Articulado (Eléctrico • Aut)", "Otro"],
+        "Otro": ["Especificar en notas (Diésel)", "Especificar en notas (Gasolina)", "Especificar en notas (Gas LP)", "Especificar en notas (Eléctrico)", "Especificar en notas (Híbrido)"]
+      }
+    };
+
+    // Estado en memoria
+    let usuario = JSON.parse(localStorage.getItem('fms_user') || 'null');
+    let garaje = JSON.parse(localStorage.getItem('fms_garage') || '[]');
+    let vehiculoActivo = null;
+    let piezasHP = [];
+    let fotosDataUrls = [];
+    let ultimaSolicitud = null;
+
+    // Inicialización
+    window.addEventListener('DOMContentLoaded', () => {
+      cargarSelectoresBase();
+      if (usuario && usuario.nombre && usuario.telefono) {
+        document.getElementById('savedUserNameText').textContent = usuario.nombre;
+        document.getElementById('savedUserPhoneText').textContent = usuario.telefono;
+        document.getElementById('inputNombre').value = usuario.nombre;
+        document.getElementById('inputTelefono').value = usuario.telefono;
+        document.getElementById('userSavedBanner').classList.remove('hidden-view');
+        document.getElementById('userFormFields').classList.add('hidden-view');
+      }
+    });
+
+    function mostrarVista(id, badge) {
+      document.querySelectorAll('main > section').forEach(s => s.classList.add('hidden-view'));
+      document.getElementById(id).classList.remove('hidden-view');
+      document.getElementById('headerStepBadge').textContent = badge;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function habilitarEdicionUsuario() {
+      document.getElementById('userSavedBanner').classList.add('hidden-view');
+      document.getElementById('userFormFields').classList.remove('hidden-view');
+    }
+
+    function continuarDesdeIdentificacion() {
+      const nombre = document.getElementById('inputNombre').value.trim();
+      const telefono = document.getElementById('inputTelefono').value.replace(/\D/g, '');
+      if (!nombre || telefono.length < 10) {
+        alert("Ingresa tu nombre y un número de WhatsApp válido de 10 dígitos.");
+        return;
+      }
+      usuario = { nombre, telefono };
+      localStorage.setItem('fms_user', JSON.stringify(usuario));
+
+      if (garaje.length === 0) {
+        mostrarVista('viewVehiculoForm', 'Vehículo');
+      } else {
+        renderGaraje();
+        mostrarVista('viewGaraje', 'Garaje');
+      }
+    }
+
+    function renderGaraje() {
+      const cont = document.getElementById('listaGaraje');
+      cont.innerHTML = '';
+      garaje.forEach((v, idx) => {
+        const card = document.createElement('div');
+        card.className = "border border-gray-200 rounded-xl p-3 flex items-center justify-between gap-2";
+        card.innerHTML = `
+          <div class="flex-1 cursor-pointer" onclick="seleccionarVehiculo(${idx})">
+            <p class="text-sm font-bold text-fmsBlack">${v.marca} ${v.modelo}</p>
+            <p class="text-xs text-gray-500">${v.tipo} • ${v.anio} • ${v.color}</p>
+          </div>
+          <button type="button" onclick="eliminarVehiculo(${idx})" class="text-xs font-bold text-red-600 bg-red-50 px-2.5 py-1.5 rounded-lg">Eliminar</button>
+        `;
+        cont.appendChild(card);
+      });
+      document.getElementById('btnNuevoVehiculo').classList.toggle('hidden-view', garaje.length >= 3);
+    }
+
+    function seleccionarVehiculo(idx) {
+      vehiculoActivo = garaje[idx];
+      actualizarHub();
+      mostrarVista('viewHub', 'Menú');
+    }
+
+    function eliminarVehiculo(idx) {
+      if (confirm("¿Seguro que deseas eliminar este vehículo de tu garaje?")) {
+        garaje.splice(idx, 1);
+        localStorage.setItem('fms_garage', JSON.stringify(garaje));
+        if (garaje.length === 0) {
+          mostrarVista('viewVehiculoForm', 'Vehículo');
+        } else {
+          renderGaraje();
+        }
+      }
+    }
+
+    function irAFormularioVehiculo() {
+      mostrarVista('viewVehiculoForm', 'Vehículo');
+    }
+
+    function volverAGarajeOSegunEstado() {
+      if (garaje.length > 0) {
+        renderGaraje();
+        mostrarVista('viewGaraje', 'Garaje');
+      } else {
+        mostrarVista('viewIdentificacion', 'Inicio');
+      }
+    }
+
+    function cargarSelectoresBase() {
+      const selTipo = document.getElementById('selTipo');
+      selTipo.innerHTML = Object.keys(VEHICLE_DB).map(t => `<option value="${t}">${t}</option>`).join('');
+      const selAnio = document.getElementById('selAnio');
+      let anios = '';
+      for (let y = 2027; y >= 1995; y--) anios += `<option value="${y}">${y}</option>`;
+      selAnio.innerHTML = anios;
+      cargarMarcas();
+    }
+
+    function cargarMarcas() {
+      const tipo = document.getElementById('selTipo').value;
+      const marcas = Object.keys(VEHICLE_DB[tipo] || {});
+      document.getElementById('selMarca').innerHTML = marcas.map(m => `<option value="${m}">${m}</option>`).join('');
+      cargarModelos();
+    }
+
+    function cargarModelos() {
+      const tipo = document.getElementById('selTipo').value;
+      const marca = document.getElementById('selMarca').value;
+      const modelos = (VEHICLE_DB[tipo] && VEHICLE_DB[tipo][marca]) || ["Otro"];
+      document.getElementById('selModelo').innerHTML = modelos.map(m => `<option value="${m}">${m}</option>`).join('');
+      verificarOtroModelo();
+    }
+
+    function verificarOtroModelo() {
+      const mod = document.getElementById('selModelo').value;
+      const esOtro = mod === "Otro" || mod.startsWith("Especificar");
+      document.getElementById('wrapModeloOtro').classList.toggle('hidden-view', !esOtro);
+    }
+
+    function guardarYUsarVehiculo() {
+      const tipo = document.getElementById('selTipo').value;
+      const marca = document.getElementById('selMarca').value;
+      let modelo = document.getElementById('selModelo').value;
+      const modOtro = document.getElementById('inputModeloOtro').value.trim();
+      if ((modelo === "Otro" || modelo.startsWith("Especificar")) && modOtro) {
+        modelo = modOtro;
+      }
+      const anio = document.getElementById('selAnio').value;
+      const color = document.getElementById('inputColor').value.trim() || "No especificado";
+
+      vehiculoActivo = { tipo, marca, modelo, anio, color };
+      if (garaje.length < 3) {
+        garaje.push(vehiculoActivo);
+        localStorage.setItem('fms_garage', JSON.stringify(garaje));
+      }
+      actualizarHub();
+      mostrarVista('viewHub', 'Menú');
+    }
+
+    function actualizarHub() {
+      document.getElementById('hubVehiculoTexto').textContent = `${vehiculoActivo.marca} ${vehiculoActivo.modelo}`;
+      document.getElementById('hubVehiculoSub').textContent = `${vehiculoActivo.tipo} • ${vehiculoActivo.anio} • Color: ${vehiculoActivo.color}`;
+    }
+
+    function abrirCotizacion() {
+      piezasHP = [];
+      fotosDataUrls = [];
+      document.getElementById('listaPiezasSeleccionadas').innerHTML = '';
+      document.getElementById('previewFotosCot').innerHTML = '';
+      document.getElementById('notasCot').value = '';
+      document.querySelectorAll('.chkDet').forEach(c => c.checked = false);
+      mostrarVista('viewCotizacion', 'Cotización');
+    }
+
+    function abrirDiagnostico() {
+      fotosDataUrls = [];
+      document.getElementById('previewFotosDx').innerHTML = '';
+      document.getElementById('inputCuandoDx').value = '';
+      document.getElementById('notasDx').value = '';
+      mostrarVista('viewDiagnostico', 'Diagnóstico');
+    }
+
+    function cambiarTabCotizacion(tab) {
+      const esHP = tab === 'hp';
+      document.getElementById('panelHP').classList.toggle('hidden-view', !esHP);
+      document.getElementById('panelDet').classList.toggle('hidden-view', esHP);
+      document.getElementById('tabHP').className = esHP ? "py-2 rounded-lg text-xs font-bold bg-fmsOrange text-white" : "py-2 rounded-lg text-xs font-bold text-gray-600";
+      document.getElementById('tabDet').className = !esHP ? "py-2 rounded-lg text-xs font-bold bg-fmsOrange text-white" : "py-2 rounded-lg text-xs font-bold text-gray-600";
+    }
+
+    function agregarPieza() {
+      const p = document.getElementById('selPieza').value;
+      const d = document.getElementById('selDanio').value;
+      piezasHP.push(`${p} — ${d}`);
+      renderPiezasHP();
+    }
+
+    function renderPiezasHP() {
+      const cont = document.getElementById('listaPiezasSeleccionadas');
+      cont.innerHTML = piezasHP.map((item, i) => `
+        <div class="flex items-center justify-between bg-orange-50 border border-orange-200 rounded-xl px-3 py-2 text-xs">
+          <span class="font-semibold text-fmsBlack">${item}</span>
+          <button type="button" onclick="piezasHP.splice(${i},1);renderPiezasHP();" class="text-red-600 font-bold ml-2">X</button>
+        </div>
+      `).join('');
+    }
+
+    function previsualizarFotos(input, contId) {
+      const cont = document.getElementById(contId);
+      cont.innerHTML = '';
+      fotosDataUrls = [];
+      Array.from(input.files).slice(0, 4).forEach(file => {
+        const reader = new FileReader();
+        reader.onload = e => {
+          fotosDataUrls.push(e.target.result);
+          const img = document.createElement('img');
+          img.src = e.target.result;
+          img.className = "w-16 h-16 object-cover rounded-lg border";
+          cont.appendChild(img);
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function generarFolio(tipo) {
+      const num = Math.floor(100000 + Math.random() * 900000);
+      return tipo === 'diagnostico' ? `FMS-DX-${num}` : `FMS-${num}`;
+    }
+
+    async function enviarSolicitud(tipo) {
+      let detalles = [];
+      let notas = '';
+      if (tipo === 'cotizacion') {
+        detalles.push(...piezasHP);
+        document.querySelectorAll('.chkDet:checked').forEach(c => detalles.push(c.value));
+        notas = document.getElementById('notasCot').value.trim();
+        if (detalles.length === 0 && !notas) {
+          alert("Agrega al menos una pieza, un servicio o una nota para cotizar.");
+          return;
+        }
+      } else {
+        const sys = document.getElementById('selSistemaDx').value;
+        const cuando = document.getElementById('inputCuandoDx').value.trim();
+        notas = document.getElementById('notasDx').value.trim();
+        detalles.push(`Sistema: ${sys}`);
+        if (cuando) detalles.push(`Cuándo ocurre: ${cuando}`);
+      }
+
+      const folio = generarFolio(tipo);
+      const fecha = new Date().toLocaleString('es-MX', { dateStyle: 'medium', timeStyle: 'short' });
+
+      ultimaSolicitud = {
+        folio, tipo, estado: 'Pendiente', fecha,
+        clienteNombre: usuario.nombre,
+        clienteTelefono: usuario.telefono,
+        vehiculo: vehiculoActivo,
+        detalles, notas,
+        fotos: [...fotosDataUrls]
+      };
+
+      document.getElementById('animSpinner').classList.remove('hidden-view');
+      document.getElementById('animCheck').classList.add('hidden-view');
+      document.getElementById('animTitulo').textContent = "Subiendo fotos y guardando solicitud...";
+      document.getElementById('animFolio').textContent = "";
+      mostrarVista('viewAnimacion', 'Enviando');
+
+      try {
+        if (window.guardarSolicitudFirestore) {
+          await window.guardarSolicitudFirestore(folio, ultimaSolicitud);
+        }
+        iniciarAnimacionConfirmacion(ultimaSolicitud);
+      } catch (err) {
+        console.error("Error al guardar:", err);
+        alert("Error al subir fotos o guardar: " + err.message);
+        mostrarVista(tipo === 'diagnostico' ? 'viewDiagnostico' : 'viewCotizacion', 'Error');
+      }
+    }
+
+    function iniciarAnimacionConfirmacion(sol) {
+      document.getElementById('animSpinner').classList.remove('hidden-view');
+      document.getElementById('animCheck').classList.add('hidden-view');
+      document.getElementById('animTitulo').textContent = "Procesando tu solicitud...";
+      document.getElementById('animFolio').textContent = "";
+
+      setTimeout(async () => {
+        document.getElementById('animSpinner').classList.add('hidden-view');
+        document.getElementById('animCheck').classList.remove('hidden-view');
+        document.getElementById('animTitulo').textContent = "¡Solicitud lista!";
+        document.getElementById('animFolio').textContent = sol.folio;
+
+        await descargarFichaPNG();
+
+        setTimeout(() => {
+          document.getElementById('finalFolioText').textContent = sol.folio;
+          mostrarVista('viewFinal', 'Listo');
+
+          const tipoTexto = sol.tipo === 'diagnostico' ? 'Diagnóstico' : 'Cotización';
+          const mensaje = `Hola FMS Automotive Solutions, envié una solicitud de *${tipoTexto}* con folio *${sol.folio}*.\nVer orden: ${ORDEN_BASE_URL}${sol.folio}`;
+          window.location.href = `https://wa.me/${TALLER_WHATSAPP}?text=${encodeURIComponent(mensaje)}`;
+        }, 900);
+      }, 2400);
+    }
+
+    async function descargarFichaPNG() {
+      if (!ultimaSolicitud) return;
+      const s = ultimaSolicitud;
+      document.getElementById('fichaTipo').textContent = s.tipo === 'diagnostico' ? 'SOLICITUD DE DIAGNÓSTICO' : 'SOLICITUD DE COTIZACIÓN';
+      document.getElementById('fichaFecha').textContent = s.fecha;
+      document.getElementById('fichaFolio').textContent = s.folio;
+      document.getElementById('fichaCliente').textContent = s.clienteNombre;
+      document.getElementById('fichaTelefono').textContent = `WhatsApp: ${s.clienteTelefono}`;
+      document.getElementById('fichaVehiculo').textContent = `${s.vehiculo.marca} ${s.vehiculo.modelo}`;
+      document.getElementById('fichaVehiculoSub').textContent = `${s.vehiculo.tipo} • Año: ${s.vehiculo.anio} • Color: ${s.vehiculo.color}`;
+      document.getElementById('fichaDetalles').innerHTML = s.detalles.map(d => `<li>${d}</li>`).join('');
+      document.getElementById('fichaNotas').textContent = s.notas ? `Notas: ${s.notas}` : '';
+
+      const fCont = document.getElementById('fichaFotos');
+      fCont.innerHTML = s.fotos.map(url => `<img src="${url}" style="width:100px;height:100px;object-fit:cover;border-radius:8px;border:1px solid #ddd;" />`).join('');
+
+      const nodo = document.getElementById('fichaRenderContainer');
+      const canvas = await html2canvas(nodo, { scale: 2, backgroundColor: '#FFFFFF' });
+      const link = document.createElement('a');
+      link.download = `FMS_${s.folio}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    }
+
+    function reiniciarFlujo() {
+      ultimaSolicitud = null;
+      mostrarVista('viewIdentificacion', 'Inicio');
+    }
+  </script>
+</body>
+</html>
+
 
 

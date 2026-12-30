@@ -445,6 +445,10 @@
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app, "ai-studio-android-fmsautom-86eb8938-4948-48d2-a15b-5869be4c0e62");
 
+        // Configuración de Cloudinary
+    const CLOUDINARY_CLOUD_NAME = "gswwda6m";
+    const CLOUDINARY_UPLOAD_PRESET = "Comunidad MA";
+
     // Comprime una imagen dataURL a máx 800px y JPEG calidad 0.65 (~60–120 KB)
     function comprimirFoto(dataUrl, maxAncho = 800, calidad = 0.65) {
       return new Promise((resolve) => {
@@ -468,6 +472,29 @@
       });
     }
 
+    // Sube una imagen dataURL a Cloudinary y devuelve su URL https://
+    async function subirFotoCloudinary(dataUrl) {
+      const formData = new FormData();
+      formData.append("file", dataUrl);
+      formData.append("upload_preset", CLOUDINARY_UPLOAD_PRESET);
+
+      const res = await fetch(
+        `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`,
+        {
+          method: "POST",
+          body: formData
+        }
+      );
+
+      if (!res.ok) {
+        const errTxt = await res.text();
+        throw new Error(`Error Cloudinary (${res.status}): ${errTxt}`);
+      }
+
+      const json = await res.json();
+      return json.secure_url;
+    }
+
     window.guardarSolicitudFirestore = async (folio, data) => {
       const vehiculoTxt = data.vehiculo
         ? `${data.vehiculo.marca} ${data.vehiculo.modelo} (${data.vehiculo.anio}, ${data.vehiculo.color})`
@@ -478,10 +505,13 @@
         : "";
       const notasTxt = data.notas ? ` — Notas: ${data.notas}` : "";
 
-      // Comprime hasta 4 fotos para no rebasar el límite de 1 MB de Firestore
+      // Comprime hasta 4 fotos y las sube a Cloudinary para obtener URLs https://
       const fotosOriginales = Array.isArray(data.fotos) ? data.fotos.slice(0, 4) : [];
-      const fotosComprimidas = await Promise.all(
-        fotosOriginales.map((f) => comprimirFoto(f, 800, 0.65))
+      const fotosUrls = await Promise.all(
+        fotosOriginales.map(async (f) => {
+          const comprimida = await comprimirFoto(f, 800, 0.65);
+          return subirFotoCloudinary(comprimida);
+        })
       );
 
       return setDoc(doc(db, "solicitudes", folio), {
@@ -496,7 +526,7 @@
         diagnosis: "",
         quoteAmount: 0,
         internalNotes: `Folio web: ${folio}`,
-        photos: fotosComprimidas,
+        photos: fotosUrls,
         createdAt: serverTimestamp(),
         updatedAt: serverTimestamp()
       });

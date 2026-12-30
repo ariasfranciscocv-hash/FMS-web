@@ -1107,9 +1107,12 @@
         fotos: [...fotosDataUrls]
       };
 
-      // Aquí podrás conectar Firebase Firestore en el futuro:
-      // db.collection("solicitudes").doc(folio).set(ultimaSolicitud);
-
+      // Guarda la solicitud en Firestore (misma colección "solicitudes")
+      db.collection("solicitudes").doc(folio).set({
+        ...ultimaSolicitud,
+        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      }).catch(err => console.error("Error al guardar en Firestore:", err));
+      
       iniciarAnimacionConfirmacion(ultimaSolicitud);
     }
 
